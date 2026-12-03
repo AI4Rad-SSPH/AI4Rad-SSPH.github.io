@@ -154,20 +154,17 @@ function renderMemberCard(member, lang) {
   var home = link ? '<a href="' + link + '"' + (member.page ? '' : ' target="_blank" rel="noopener"') + '>' : '';
   var homeEnd = link ? '</a>' : '';
   var metaParts = [];
-  var progVal = lang === 'cn' ? (member.program_cn || member.program) : member.program;
-  var progHasDegree = progVal && /直博|硕士|博士|PhD|Master/i.test(progVal);
-  var degreeLead = progHasDegree
-    ? progVal
-    : (member.degree
-        ? (lang === 'cn' ? (member.degree_cn || member.degree) : member.degree)
-        : (member.role === 'phd'
-            ? (lang === 'cn' ? '博士' : 'PhD')
-            : (member.role === 'master' ? (lang === 'cn' ? '硕士' : 'Master’s') : '')));
+  var degreeLead = member.role === 'phd'
+    ? (lang === 'cn' ? '博士' : 'PhD')
+    : (member.role === 'master'
+        ? (lang === 'cn' ? '硕士' : 'Master’s')
+        : (member.degree ? (lang === 'cn' ? (member.degree_cn || member.degree) : member.degree) : ''));
   if (degreeLead) metaParts.push(degreeLead);
   ['university', 'school', 'program', 'major', 'note'].forEach(function(field) {
-    if (field === 'program' && progHasDegree) return;
     var value = lang === 'cn' ? (member[field + '_cn'] || member[field]) : member[field];
-    if (value) metaParts.push(value);
+    if (value && !/^(直博生|学术型硕士|专业型硕士|Direct-Entry PhD|Academic Master’s|Professional Master’s)$/i.test(value)) {
+      metaParts.push(value);
+    }
   });
   if (member.year) {
     if (member.role === 'alumni') {
@@ -192,7 +189,7 @@ function renderTeam(data, lang) {
   if (data.leader && data.leader.length) jumpItems.push(['#leader', lang === 'cn' ? '团队负责人' : 'Lab Leader', data.leader.length]);
   if (data.pi && data.pi.length) jumpItems.push(['#investigators', lang === 'cn' ? '独立 PI' : 'Independent PIs', data.pi.length]);
   if (data.postdoc && data.postdoc.length) jumpItems.push(['#postdoc', lang === 'cn' ? '博士后' : 'Postdocs', data.postdoc.length]);
-  if (phdCount) jumpItems.push(['#phd', lang === 'cn' ? '博士生' : 'Doctoral', phdCount]);
+  if (phdCount) jumpItems.push(['#phd', lang === 'cn' ? '博士生' : 'PhD', phdCount]);
   if (masterCount) jumpItems.push(['#master', lang === 'cn' ? '硕士生' : 'Master’s', masterCount]);
   if (data.honors_students && data.honors_students.length) jumpItems.push(['#honors', lang === 'cn' ? '荣誉计划' : 'Honors', data.honors_students.length]);
   if (data.alumni && data.alumni.length) jumpItems.push(['#alumni', lang === 'cn' ? '校友' : 'Alumni', data.alumni.length]);
@@ -217,14 +214,14 @@ function renderTeam(data, lang) {
     html += '</div>';
   }
 
-  html += '<div id="phd" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '博士研究生' : 'Doctoral Students') + '</span><span class="section-label__line"></span></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science · MD / PhD') + '</div><div class="member-grid">' + (data.phd_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering · PhD') + '</div><div class="member-grid">' + (data.phd_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div id="phd" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '博士研究生' : 'PhD Students') + '</span><span class="section-label__line"></span></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science') + '</div><div class="member-grid">' + (data.phd_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering') + '</div><div class="member-grid">' + (data.phd_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
   html += '</div>';
 
   html += '<div id="master" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '硕士研究生' : 'Master’s Students') + '</span><span class="section-label__line"></span></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science · Master’s') + '</div><div class="member-grid">' + (data.master_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering · Master’s') + '</div><div class="member-grid">' + (data.master_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science') + '</div><div class="member-grid">' + (data.master_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering') + '</div><div class="member-grid">' + (data.master_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
   html += '</div>';
 
   if (data.honors_students && data.honors_students.length) {
