@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026.12",
+    "text_en": "Our paper “Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning” (CGTC) was accepted to the AAAI 2027 Main Technical Track (CCF-A), introducing active training-time physics regulation for robust vascular flow prediction.",
+    "text_cn": "团队论文《Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning》（CGTC）被人工智能顶会 AAAI 2027 主赛道（CCF-A 类）接收，提出面向血管血流预测等物理约束学习的动态训练控制框架。",
+    "links": [
+      {
+        "href": "publications.html",
+        "href_cn": "publications_ch.html",
+        "label_en": "Publications",
+        "label_cn": "论文成果"
+      }
+    ],
+    "publication_id": "cgtc-constraint-guided-training-control"
+  },
+  {
     "date": "2026.10",
     "text_en": "Our study of LLM-assisted, report-based carotid plaque AHA classification was published online in Insights into Imaging on 16 October. The multicenter reader study found improved classification agreement and effective criteria-guided prompting with a lightweight 8B model.",
     "text_cn": "基于 MRI 报告的大语言模型辅助颈动脉斑块 AHA 分型研究于 10 月 16 日在线发表于 Insights into Imaging。多中心报告判读研究表明，LLM 辅助可提高分型一致性，明确编码分型标准可支持轻量级 8B 模型的有效应用。",
