@@ -140,13 +140,8 @@ function renderPI(member, lang) {
   var line1 = line1Parts.join(' · ');
   var line2Parts = [];
   if (pos) line2Parts.push(pos);
-  if (lang === 'cn') {
-    if (aff) line2Parts.push(aff);
-    if (dept) line2Parts.push(dept);
-  } else {
-    if (dept) line2Parts.push(dept);
-    if (aff) line2Parts.push(aff);
-  }
+  if (aff) line2Parts.push(aff);
+  if (dept) line2Parts.push(dept);
   if (member.role === 'postdoc' && member.year) line2Parts.push(lang === 'cn' ? member.year + '年入站' : 'Joined in ' + member.year);
   var line2 = line2Parts.join(' · ');
   return '<div class="pi-card reveal"><div class="pi-card__avatar">' + home + renderAvatar(member, lang) + homeEnd + '</div><div><div class="pi-card__name">' + home + name + homeEnd + '<span class="' + (lang === 'cn' ? 'pi-card__name-en' : 'pi-card__name-cn') + '">' + nameOther + '</span></div><div class="pi-card__meta">' + line1 + (line1 && line2 ? '<br>' : '') + line2 + '</div></div></div>';
@@ -223,13 +218,13 @@ function renderTeam(data, lang) {
   }
 
   html += '<div id="phd" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '博士研究生' : 'Doctoral Students') + '</span><span class="section-label__line"></span></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术（MD / PhD）' : 'Medicine & Health Science · MD / PhD') + '</div><div class="member-grid">' + (data.phd_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学博士（PhD）' : 'Engineering · PhD') + '</div><div class="member-grid">' + (data.phd_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science · MD / PhD') + '</div><div class="member-grid">' + (data.phd_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering · PhD') + '</div><div class="member-grid">' + (data.phd_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
   html += '</div>';
 
-  html += '<div id="master" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '硕士研究生' : 'Master Students') + '</span><span class="section-label__line"></span></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学硕士' : 'Medicine') + '</div><div class="member-grid">' + (data.master_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
-  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学硕士' : 'Engineering') + '</div><div class="member-grid">' + (data.master_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div id="master" class="student-category reveal"><div class="section-label"><span class="section-label__text">' + (lang === 'cn' ? '硕士研究生' : 'Master’s Students') + '</span><span class="section-label__line"></span></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '医学与医学技术' : 'Medicine & Health Science · Master’s') + '</div><div class="member-grid">' + (data.master_medical || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
+  html += '<div class="student-category__sub"><div class="student-category__sub-label">' + (lang === 'cn' ? '工学' : 'Engineering · Master’s') + '</div><div class="member-grid">' + (data.master_engineering || []).map(function(m){ return renderMemberCard(m, lang); }).join('') + '</div></div>';
   html += '</div>';
 
   if (data.honors_students && data.honors_students.length) {

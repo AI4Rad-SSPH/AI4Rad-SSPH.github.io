@@ -35,16 +35,29 @@ check('Chinese team links retain language', () => {
 check('Member names are clickable profile entries', () => {
   assert.match(sandbox.renderMemberCard(member, 'cn'), /member-card__name[^>]*><a href="members\/\?id=sample-student&lang=cn">示例学生<\/a>/);
 });
-check('All student and alumni cards lead with degree/track before institution', () => {
+check('All student and alumni cards lead with degree/track before institution and align 1:1 across CN/EN', () => {
   const team = JSON.parse(fs.readFileSync(path.join(root, 'data/team.json'), 'utf8'));
-  const cnLead = /^(博士|MD|直博生|硕士|学术型硕士|专业型硕士)(\s*·|$)/;
-  const enLead = /^(PhD|MD|Direct-Entry PhD|Master’s|Academic Master’s|Professional Master’s)(\s*·|$)/;
+  const cnLead = /^(博士|直博生|硕士|学术型硕士|专业型硕士)\s*·\s*\S+/;
+  const enLead = /^(PhD|MD|Direct-Entry PhD|Master’s|Academic Master’s|Professional Master’s)\s*·\s*\S+/;
   for (const cat of ['phd_medical', 'phd_engineering', 'master_medical', 'master_engineering', 'alumni']) {
     for (const m of team[cat] || []) {
       const metaCn = (sandbox.renderMemberCard(m, 'cn').match(/member-card__meta">([\s\S]*?)<\/div>/) || [])[1];
       const metaEn = (sandbox.renderMemberCard(m, 'en').match(/member-card__meta">([\s\S]*?)<\/div>/) || [])[1];
       assert.match(metaCn, cnLead, m.id + ' CN: ' + metaCn);
       assert.match(metaEn, enLead, m.id + ' EN: ' + metaEn);
+      assert.equal(metaCn.split(' · ').length, metaEn.split(' · ').length, m.id + ' CN/EN segment count mismatch: ' + metaCn + ' vs ' + metaEn);
+    }
+  }
+  for (const cat of ['pi', 'postdoc']) {
+    for (const m of team[cat] || []) {
+      const metaCn = (sandbox.renderPI(m, 'cn').match(/pi-card__meta">([\s\S]*?)<\/div>/) || [])[1];
+      const metaEn = (sandbox.renderPI(m, 'en').match(/pi-card__meta">([\s\S]*?)<\/div>/) || [])[1];
+      const linesCn = metaCn.split('<br>');
+      const linesEn = metaEn.split('<br>');
+      assert.equal(linesCn.length, linesEn.length, m.id + ' line count');
+      linesCn.forEach((line, idx) => {
+        assert.equal(line.split(' · ').length, linesEn[idx].split(' · ').length, m.id + ' line ' + idx + ' mismatch: ' + line + ' vs ' + linesEn[idx]);
+      });
     }
   }
 });
