@@ -171,6 +171,9 @@ function renderMemberCard(member, lang) {
       metaParts.push(lang === 'cn' ? member.year + '届' : 'Class of ' + member.year);
     } else {
       metaParts.push(member.year + (lang === 'cn' ? '级' : ' cohort'));
+      if (member.expected_grad) {
+        metaParts.push(lang === 'cn' ? '预计' + member.expected_grad + '年毕业' : 'Expected ' + member.expected_grad);
+      }
     }
   }
   var meta = metaParts.join(' · ');
