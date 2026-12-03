@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261203f">
+  <link rel="stylesheet" href="css/style.css?v=20261203g">
 </head>
 <body>
   <nav class="nav">
@@ -22,7 +22,6 @@
         <a href="./about_ch.html" class="nav__link">关于</a>
         <a href="./team_ch.html" class="nav__link">团队</a>
         <a href="./publications_ch.html" class="nav__link active">论文成果</a>
-        <a href="./handbook_ch.html" class="nav__link">规范与实践</a>
         <a href="./contact_ch.html" class="nav__link">联系</a>
         <a href="./publications.html" class="nav__link--lang">EN</a>
       </div>
@@ -54,7 +53,6 @@
       <a href="./about_ch.html">关于</a>
       <a href="./team_ch.html">团队</a>
       <a href="./publications_ch.html">论文成果</a>
-      <a href="./handbook_ch.html">规范与实践</a>
       <a href="./contact_ch.html">联系</a>
       <a href="mailto:zhangrp@sjtu.edu.cn">邮箱</a>
       <a href="https://github.com/AI4Rad-SSPH" target="_blank" rel="noopener">GitHub</a>
@@ -70,13 +68,13 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261203f"></script>
-  <script src="js/pub.js?v=20261203f"></script>
+  <script src="js/main.js?v=20261203g"></script>
+  <script src="js/pub.js?v=20261203g"></script>
   <script>
   (function () {
     Promise.all([
-      fetch('data/publications/manifest.json?v=20261203f').then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); }),
-      fetch('data/team.json?v=20261203f').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch('data/publications/manifest.json?v=20261203g').then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); }),
+      fetch('data/team.json?v=20261203g').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       var papers = res[0], team = res[1] || {};
       papers = papers.filter(function (p) { return p.lab !== false; });

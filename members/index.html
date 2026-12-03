@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="../images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20261203f">
+  <link rel="stylesheet" href="../css/style.css?v=20261203g">
   <style>
     /* Member profile — the only page that renders .mp-*; styles live here, with
        sizes driven by the shared --fs-* / clamp tokens in css/style.css so this
@@ -61,7 +61,6 @@
         <a href="../about.html" class="nav__link">About</a>
         <a href="../team.html" class="nav__link">Team</a>
         <a href="../publications.html" class="nav__link">Publications</a>
-        <a href="../handbook.html" class="nav__link">Handbook</a>
         <a href="../contact.html" class="nav__link">Contact</a>
         <a href="../" id="langToggle" class="nav__link--lang">中文</a>
       </div>
@@ -84,7 +83,6 @@
       <a href="../">Home</a>
       <a href="../team.html">Team</a>
       <a href="../publications.html">Publications</a>
-      <a href="../handbook.html">Handbook</a>
       <a href="https://github.com/AI4Rad-SSPH" target="_blank" rel="noopener">GitHub</a>
     </div>
     <p class="footer__meta">AI4Rad Lab · Department of Radiology · Shanghai Sixth People's Hospital · &copy; 2026</p>
@@ -98,8 +96,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261203f"></script>
-  <script src="../js/pub.js?v=20261203f"></script>
+  <script src="../js/main.js?v=20261203g"></script>
+  <script src="../js/pub.js?v=20261203g"></script>
   <script>
   (function(){
     var params = new URLSearchParams(location.search);
@@ -119,7 +117,6 @@
       ['../about.html', '../about_ch.html', 'About', '关于'],
       ['../team.html', '../team_ch.html', 'Team', '团队'],
       ['../publications.html', '../publications_ch.html', 'Publications', '论文成果'],
-      ['../handbook.html', '../handbook_ch.html', 'Handbook', '规范与实践'],
       ['../contact.html', '../contact_ch.html', 'Contact', '联系']
     ];
     document.querySelectorAll('.nav__link').forEach(function (link, index) {
@@ -141,8 +138,6 @@
       footerLinks[1].textContent = '团队';
       footerLinks[2].href = '../publications_ch.html';
       footerLinks[2].textContent = '论文成果';
-      footerLinks[3].href = '../handbook_ch.html';
-      footerLinks[3].textContent = '规范与实践';
     }
     function asset(p){ if (!p) return ''; return /^(https?:|data:)/.test(p) ? p : '../' + p; }
     function esc(s){ return String(s == null ? '' : s); }
@@ -171,7 +166,7 @@
 
     if (!id) { root.innerHTML = '<p class="mp-empty">' + t('No member specified.', '未指定成员。') + ' <a href="' + teamHref + '">' + t('Back to the team page →', '返回团队页面 →') + '</a></p>'; return; }
 
-    fetch('../data/members/' + id + '.json?v=20261203f')
+    fetch('../data/members/' + id + '.json?v=20261203g')
       .then(function(r){ if (!r.ok) throw new Error('not found'); return r.json(); })
       .then(function(m){ render(m); })
       .catch(function(){
@@ -268,9 +263,9 @@
         if (!window.Pub) { pubSec.remove(); return; }
         renderNews(Pub.memberNews(m, [], [], lang));
         Promise.all([
-          fetchJson('../data/publications/manifest.json?v=20261203f'),
-          fetchJson('../data/team.json?v=20261203f'),
-          fetchJson('../data/news.json?v=20261203f')
+          fetchJson('../data/publications/manifest.json?v=20261203g'),
+          fetchJson('../data/team.json?v=20261203g'),
+          fetchJson('../data/news.json?v=20261203g')
         ]).then(function (res) {
           var papers = res[0] || [];
           var team = res[1] || {};
