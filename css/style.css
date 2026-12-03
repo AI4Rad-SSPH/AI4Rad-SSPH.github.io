@@ -1477,13 +1477,12 @@ a:hover { color: var(--ai4rad-blue); }
 @media (max-width: 768px) {
   :root { --nav-height: 54px; --content-max: 100%; }
   .nav__brand-text { display: none; }
-  .nav__brand-logo { height: 26px; }
-  .nav__inner { gap: 4px; padding: 0 12px; }
-  .nav__link, .nav__link--lang { font-size: 0.71rem; padding: 4px 5px; }
-  .nav__link--lang { margin-left: 2px; padding: 3px 7px; }
-  .nav__theme-btn { padding: 4px 5px; margin-left: 0; }
+  .nav__brand-logo { height: 28px; }
+  .nav__inner { gap: 6px; }
+  .nav__link, .nav__link--lang { font-size: 0.74rem; padding: 4px 7px; }
+  .nav__link--lang { margin-left: 2px; padding: 3px 8px; }
   .nav__links {
-    gap: 1px;
+    gap: 2px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -1649,137 +1648,4 @@ a:hover { color: var(--ai4rad-blue); }
   .vi-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vi-grid { grid-template-columns: 1fr; }
   .vi-card--wide { grid-column: span 1; }
-}
-
-/* ── Lab Handbook, Safety, Equipment Signage & International Practice ── */
-.status-plate-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-.status-plate {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.status-plate__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-light);
-}
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-.status-badge::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.status-badge--ok { color: #0d7a5f; background: #dff6ee; }
-.status-badge--maint { color: #a15c07; background: #fef1d6; }
-.status-badge--stop { color: #b42336; background: #fde6e9; }
-[data-theme="dark"] .status-badge--ok { color: #4adeb5; background: #102b24; }
-[data-theme="dark"] .status-badge--maint { color: #fbbf58; background: #2e200b; }
-[data-theme="dark"] .status-badge--stop { color: #ff8596; background: #2f1218; }
-
-.status-plate__id {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.status-plate__name {
-  font-size: var(--fs-copy);
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.38;
-}
-.status-plate__en {
-  display: block;
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-.status-plate__rows {
-  font-size: var(--fs-micro);
-  color: var(--text-secondary);
-  line-height: 1.62;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.status-plate__rows strong { color: var(--text-primary); }
-
-.hb-table-wrap {
-  margin-top: 16px;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-}
-.hb-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-meta);
-  text-align: left;
-}
-.hb-table th {
-  background: var(--bg-subtle);
-  color: var(--text-primary);
-  font-weight: 600;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.hb-table td {
-  padding: 12px 16px;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-light);
-  line-height: 1.6;
-  vertical-align: top;
-}
-.hb-table tr:last-child td { border-bottom: none; }
-.hb-table td strong { color: var(--text-primary); }
-
-.hb-list {
-  margin-top: 8px;
-  padding-left: 18px;
-  font-size: var(--fs-copy);
-  color: var(--text-secondary);
-  line-height: 1.68;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.hb-list strong { color: var(--text-primary); }
-
-@media (max-width: 768px) {
-  .status-plate-grid { grid-template-columns: 1fr; }
-}
-
-@media print {
-  body { background: #fff; padding-top: 0; }
-  .nav, .footer::after { display: none; }
-  .reveal { opacity: 1; transform: none; }
 }

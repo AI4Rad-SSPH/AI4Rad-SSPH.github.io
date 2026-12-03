@@ -66,7 +66,6 @@ Our research is built on four core AI capabilities, applied across the lab's sev
 ├── about.html / about_ch.html         # About — mission & vision
 ├── team.html  / team_ch.html          # Team page, rendered from data/team.json
 ├── publications.html / _ch.html       # Filterable publications list (lab papers)
-├── handbook.html / handbook_ch.html   # Bilingual lab handbook, safety SOPs & international practice
 ├── contact.html / _ch.html            # Contact page
 ├── members/
 │   └── index.html                     # Shared member-page template (?id=<id>&lang=cn)

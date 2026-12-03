@@ -61,7 +61,6 @@
 ├── about.html / about_ch.html         # 关于（使命与愿景）
 ├── team.html  / team_ch.html          # 团队页（读取 data/team.json 渲染）
 ├── publications.html / _ch.html       # 可筛选的论文列表（实验室论文）
-├── handbook.html / handbook_ch.html   # 中英文实验室规范、安全预案与国际学生科研实践手册
 ├── contact.html / _ch.html            # 联系页
 ├── members/
 │   └── index.html                     # 共用成员主页模板（?id=<id>&lang=cn）
