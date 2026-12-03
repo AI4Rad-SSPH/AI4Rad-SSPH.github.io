@@ -137,13 +137,18 @@ function renderPI(member, lang) {
   if (degree) line1Parts.push(degree);
   if (univ) line1Parts.push(univ);
   if (major) line1Parts.push(major);
-  var line1 = line1Parts.join(', ');
+  var line1 = line1Parts.join(' · ');
   var line2Parts = [];
   if (pos) line2Parts.push(pos);
-  if (dept) line2Parts.push(dept);
-  if (aff) line2Parts.push(aff);
+  if (lang === 'cn') {
+    if (aff) line2Parts.push(aff);
+    if (dept) line2Parts.push(dept);
+  } else {
+    if (dept) line2Parts.push(dept);
+    if (aff) line2Parts.push(aff);
+  }
   if (member.role === 'postdoc' && member.year) line2Parts.push(lang === 'cn' ? member.year + '年入站' : 'Joined in ' + member.year);
-  var line2 = line2Parts.join(', ');
+  var line2 = line2Parts.join(' · ');
   return '<div class="pi-card reveal"><div class="pi-card__avatar">' + home + renderAvatar(member, lang) + homeEnd + '</div><div><div class="pi-card__name">' + home + name + homeEnd + '<span class="' + (lang === 'cn' ? 'pi-card__name-en' : 'pi-card__name-cn') + '">' + nameOther + '</span></div><div class="pi-card__meta">' + line1 + (line1 && line2 ? '<br>' : '') + line2 + '</div></div></div>';
 }
 
@@ -155,17 +160,17 @@ function renderMemberCard(member, lang) {
   var homeEnd = link ? '</a>' : '';
   var metaParts = [];
   var progVal = lang === 'cn' ? (member.program_cn || member.program) : member.program;
-  var progHasDegree = progVal && /直博|硕士|PhD|Master/i.test(progVal);
-  var degreeText = '';
-  if (!progHasDegree) {
-    degreeText = member.degree
-      ? (lang === 'cn' ? (member.degree_cn || member.degree) : member.degree)
-      : (member.role === 'phd'
-          ? (lang === 'cn' ? '博士' : 'PhD')
-          : (member.role === 'master' ? (lang === 'cn' ? '硕士' : 'Master’s') : ''));
-  }
-  if (degreeText) metaParts.push(degreeText);
+  var progHasDegree = progVal && /直博|硕士|博士|PhD|Master/i.test(progVal);
+  var degreeLead = progHasDegree
+    ? progVal
+    : (member.degree
+        ? (lang === 'cn' ? (member.degree_cn || member.degree) : member.degree)
+        : (member.role === 'phd'
+            ? (lang === 'cn' ? '博士' : 'PhD')
+            : (member.role === 'master' ? (lang === 'cn' ? '硕士' : 'Master’s') : '')));
+  if (degreeLead) metaParts.push(degreeLead);
   ['university', 'school', 'program', 'major', 'note'].forEach(function(field) {
+    if (field === 'program' && progHasDegree) return;
     var value = lang === 'cn' ? (member[field + '_cn'] || member[field]) : member[field];
     if (value) metaParts.push(value);
   });
