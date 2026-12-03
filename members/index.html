@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="../images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20261203d">
+  <link rel="stylesheet" href="../css/style.css?v=20261203e">
   <style>
     /* Member profile — the only page that renders .mp-*; styles live here, with
        sizes driven by the shared --fs-* / clamp tokens in css/style.css so this
@@ -98,8 +98,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261203d"></script>
-  <script src="../js/pub.js?v=20261203d"></script>
+  <script src="../js/main.js?v=20261203e"></script>
+  <script src="../js/pub.js?v=20261203e"></script>
   <script>
   (function(){
     var params = new URLSearchParams(location.search);
@@ -171,7 +171,7 @@
 
     if (!id) { root.innerHTML = '<p class="mp-empty">' + t('No member specified.', '未指定成员。') + ' <a href="' + teamHref + '">' + t('Back to the team page →', '返回团队页面 →') + '</a></p>'; return; }
 
-    fetch('../data/members/' + id + '.json?v=20261203d')
+    fetch('../data/members/' + id + '.json?v=20261203e')
       .then(function(r){ if (!r.ok) throw new Error('not found'); return r.json(); })
       .then(function(m){ render(m); })
       .catch(function(){
@@ -268,9 +268,9 @@
         if (!window.Pub) { pubSec.remove(); return; }
         renderNews(Pub.memberNews(m, [], [], lang));
         Promise.all([
-          fetchJson('../data/publications/manifest.json?v=20261203d'),
-          fetchJson('../data/team.json?v=20261203d'),
-          fetchJson('../data/news.json?v=20261203d')
+          fetchJson('../data/publications/manifest.json?v=20261203e'),
+          fetchJson('../data/team.json?v=20261203e'),
+          fetchJson('../data/news.json?v=20261203e')
         ]).then(function (res) {
           var papers = res[0] || [];
           var team = res[1] || {};

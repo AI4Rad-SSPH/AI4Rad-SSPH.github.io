@@ -149,7 +149,8 @@
       "school": "School of Information Science and Technology",
       "school_cn": "信息科学与技术学院",
       "year": "2026",
-      "page": true
+      "page": true,
+      "expected_grad": "2030"
     },
     {
       "id": "mengfei-wang",
@@ -164,7 +165,8 @@
       "school": "School of Information Science and Technology",
       "school_cn": "信息科学与技术学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2029"
     },
     {
       "id": "yao-zeng",
@@ -179,7 +181,8 @@
       "university_cn": "东华大学",
       "school": "School of Information Science and Technology",
       "school_cn": "信息科学与技术学院",
-      "year": "2025"
+      "year": "2025",
+      "expected_grad": "2029"
     },
     {
       "id": "tiantian-she",
@@ -193,7 +196,8 @@
       "program": "Medical-Engineering Cross Program",
       "program_cn": "医工交叉专项",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2030"
     },
     {
       "id": "jianqiao-ye",
@@ -210,7 +214,8 @@
       "university_cn": "上海理工大学",
       "major": "Biomedical Engineering",
       "major_cn": "生物医学工程",
-      "year": "2025"
+      "year": "2025",
+      "expected_grad": "2029"
     }
   ],
   "phd_medical": [
@@ -226,7 +231,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2026",
-      "page": true
+      "page": true,
+      "expected_grad": "2029"
     },
     {
       "id": "yixian-hu",
@@ -242,7 +248,8 @@
       "school": "College of Health Science and Technology",
       "school_cn": "医学技术学院",
       "university": "SJTU School of Medicine",
-      "university_cn": "上海交通大学医学院"
+      "university_cn": "上海交通大学医学院",
+      "expected_grad": "2031"
     },
     {
       "id": "xiuqi-yang",
@@ -256,7 +263,8 @@
       "university_cn": "上海交通大学医学院",
       "year": "2026",
       "degree": "PhD",
-      "degree_cn": "博士"
+      "degree_cn": "博士",
+      "expected_grad": "2031"
     },
     {
       "id": "yiqi-sun",
@@ -270,7 +278,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2026",
-      "page": true
+      "page": true,
+      "expected_grad": "2031"
     },
     {
       "id": "ping-wang",
@@ -282,7 +291,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "xuanchen-jin",
@@ -294,7 +304,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2030"
     },
     {
       "id": "hongda-wan",
@@ -308,7 +319,8 @@
       "year": "2025",
       "note": "Ruijin Hospital",
       "note_cn": "瑞金医院",
-      "page": true
+      "page": true,
+      "expected_grad": "2030"
     },
     {
       "id": "mengdan-jiang",
@@ -320,7 +332,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2029"
     },
     {
       "id": "xinyu-song",
@@ -334,7 +347,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     }
   ],
   "master_engineering": [
@@ -348,7 +362,8 @@
       "university": "University of Shanghai for Science and Technology",
       "university_cn": "上海理工大学",
       "year": "2026",
-      "page": true
+      "page": true,
+      "expected_grad": "2029"
     },
     {
       "id": "wenjie-yang",
@@ -360,7 +375,8 @@
       "university": "Shanghai Polytechnic University",
       "university_cn": "上海第二工业大学",
       "year": "2026",
-      "page": true
+      "page": true,
+      "expected_grad": "2029"
     },
     {
       "id": "wenhua-zheng",
@@ -374,7 +390,8 @@
       "school": "School of Information Science and Technology",
       "school_cn": "信息科学与技术学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "shangbo-du",
@@ -386,7 +403,8 @@
       "university": "Shenyang University of Technology",
       "university_cn": "沈阳工业大学",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "qiang-sun",
@@ -399,7 +417,8 @@
       "university": "Shenyang University of Technology",
       "university_cn": "沈阳工业大学",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "yunyi-li",
@@ -413,7 +432,8 @@
       "school": "School of Biomedical Engineering",
       "school_cn": "生物医学工程学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     },
     {
       "id": "yuanyi-wang",
@@ -427,7 +447,8 @@
       "school": "School of Information Science and Technology",
       "school_cn": "信息科学与技术学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     }
   ],
   "master_medical": [
@@ -441,7 +462,8 @@
       "page": true,
       "year": "2026",
       "university": "SJTU School of Medicine",
-      "university_cn": "上海交通大学医学院"
+      "university_cn": "上海交通大学医学院",
+      "expected_grad": "2029"
     },
     {
       "id": "huiyan-gan",
@@ -453,7 +475,8 @@
       "page": true,
       "year": "2026",
       "university": "SJTU School of Medicine",
-      "university_cn": "上海交通大学医学院"
+      "university_cn": "上海交通大学医学院",
+      "expected_grad": "2029"
     },
     {
       "id": "wei-wang",
@@ -465,7 +488,8 @@
       "page": true,
       "year": "2026",
       "university": "SJTU School of Medicine",
-      "university_cn": "上海交通大学医学院"
+      "university_cn": "上海交通大学医学院",
+      "expected_grad": "2029"
     },
     {
       "id": "junlin-zhang",
@@ -478,7 +502,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "kaiyue-sun",
@@ -490,7 +515,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2025",
-      "page": true
+      "page": true,
+      "expected_grad": "2028"
     },
     {
       "id": "zhongzheng-cao",
@@ -503,7 +529,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     },
     {
       "id": "yifan-tu",
@@ -515,7 +542,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     },
     {
       "id": "yixiao-tang",
@@ -527,7 +555,8 @@
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "year": "2024",
-      "page": true
+      "page": true,
+      "expected_grad": "2027"
     }
   ],
   "alumni": [

@@ -45,6 +45,10 @@ check('All student and alumni cards lead with unified PhD/博士 or Master’s/�
       const metaEn = (sandbox.renderMemberCard(m, 'en').match(/member-card__meta">([\s\S]*?)<\/div>/) || [])[1];
       assert.match(metaCn, cnLead, m.id + ' CN: ' + metaCn);
       assert.match(metaEn, enLead, m.id + ' EN: ' + metaEn);
+      if (cat !== 'alumni') {
+        assert.match(metaCn, /预计20\d\d年毕业/, m.id + ' CN expected_grad: ' + metaCn);
+        assert.match(metaEn, /Expected 20\d\d/, m.id + ' EN expected_grad: ' + metaEn);
+      }
       assert.equal(metaCn.split(' · ').length, metaEn.split(' · ').length, m.id + ' CN/EN segment count mismatch: ' + metaCn + ' vs ' + metaEn);
     }
   }
