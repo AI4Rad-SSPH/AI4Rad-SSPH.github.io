@@ -1231,6 +1231,7 @@ a:hover { color: var(--ai4rad-blue); }
   color: var(--text-muted);
   margin-top: 5px;
   line-height: 1.58;
+  text-wrap: pretty;
 }
 
 .member-grid {
@@ -1265,7 +1266,7 @@ a:hover { color: var(--ai4rad-blue); }
 .member-card__info { flex: 1; min-width: 0; }
 .member-card__name { font-weight: 600; font-size: var(--fs-copy); color: var(--text-primary); line-height: 1.35; }
 .member-card__name-en, .member-card__name-cn { font-weight: 400; font-size: var(--fs-meta); color: var(--text-secondary); }
-.member-card__meta { font-size: var(--fs-micro); color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+.member-card__meta { font-size: var(--fs-micro); color: var(--text-muted); margin-top: 3px; line-height: 1.5; text-wrap: pretty; }
 
 .student-category { margin-top: clamp(36px, 3vw, 52px); }
 .student-category__sub { margin-bottom: 24px; }
