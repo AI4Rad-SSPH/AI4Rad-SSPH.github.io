@@ -185,21 +185,6 @@
       "expected_grad": "2029"
     },
     {
-      "id": "tiantian-she",
-      "name_en": "Tiantian She",
-      "name_cn": "折甜甜",
-      "role": "phd",
-      "role_cn": "博士研究生",
-      "avatar_type": "initials",
-      "university": "SJTU School of Medicine",
-      "university_cn": "上海交通大学医学院",
-      "program": "Medical-Engineering Cross Program",
-      "program_cn": "医工交叉专项",
-      "year": "2025",
-      "page": true,
-      "expected_grad": "2030"
-    },
-    {
       "id": "jianqiao-ye",
       "name_en": "Jianqiao Ye",
       "name_cn": "叶剑桥",
@@ -245,8 +230,8 @@
       "degree": "PhD",
       "degree_cn": "博士",
       "year": "2026",
-      "school": "College of Health Science and Technology",
-      "school_cn": "医学技术学院",
+      "major": "Medical Technology",
+      "major_cn": "医学技术",
       "university": "SJTU School of Medicine",
       "university_cn": "上海交通大学医学院",
       "expected_grad": "2031"
@@ -319,6 +304,21 @@
       "year": "2025",
       "note": "Ruijin Hospital",
       "note_cn": "瑞金医院",
+      "page": true,
+      "expected_grad": "2030"
+    },
+    {
+      "id": "tiantian-she",
+      "name_en": "Tiantian She",
+      "name_cn": "折甜甜",
+      "role": "phd",
+      "role_cn": "博士研究生",
+      "avatar_type": "initials",
+      "university": "SJTU School of Medicine",
+      "university_cn": "上海交通大学医学院",
+      "program": "Medical-Engineering Cross Program",
+      "program_cn": "医工交叉专项",
+      "year": "2025",
       "page": true,
       "expected_grad": "2030"
     },
