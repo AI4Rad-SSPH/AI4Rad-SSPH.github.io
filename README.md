@@ -20,7 +20,7 @@ Shanghai Jiao Tong University School of Medicine
 <img src="ai4rad_home_light_v2.png" alt="AI4Rad Lab homepage" width="880">
 
 [![Website](https://img.shields.io/badge/website-live-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/)
-[![Publications](https://img.shields.io/badge/lab%20papers-41-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/publications.html)
+[![Publications](https://img.shields.io/badge/lab%20papers-42-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/publications.html)
 [![Team](https://img.shields.io/badge/team-39-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/team.html)
 [![License](https://img.shields.io/badge/license-MIT-0d9488?style=flat-square)](LICENSE)
 
@@ -66,6 +66,7 @@ Our research is built on four core AI capabilities, applied across the lab's sev
 ├── about.html / about_ch.html         # About — mission & vision
 ├── team.html  / team_ch.html          # Team page, rendered from data/team.json
 ├── publications.html / _ch.html       # Filterable publications list (lab papers)
+├── handbook.html / handbook_ch.html   # Bilingual lab handbook, safety SOPs & international practice
 ├── contact.html / _ch.html            # Contact page
 ├── members/
 │   └── index.html                     # Shared member-page template (?id=<id>&lang=cn)

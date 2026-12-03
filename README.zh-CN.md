@@ -20,7 +20,7 @@
 <img src="ai4rad_home_light_v2.png" alt="AI4Rad Lab 首页" width="880">
 
 [![Website](https://img.shields.io/badge/网站-已上线-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/)
-[![Publications](https://img.shields.io/badge/实验室论文-41-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/publications_ch.html)
+[![Publications](https://img.shields.io/badge/实验室论文-42-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/publications_ch.html)
 [![Team](https://img.shields.io/badge/团队-39人-0d9488?style=flat-square)](https://ai4rad-ssph.github.io/team_ch.html)
 [![License](https://img.shields.io/badge/许可证-MIT-0d9488?style=flat-square)](LICENSE)
 
@@ -61,6 +61,7 @@
 ├── about.html / about_ch.html         # 关于（使命与愿景）
 ├── team.html  / team_ch.html          # 团队页（读取 data/team.json 渲染）
 ├── publications.html / _ch.html       # 可筛选的论文列表（实验室论文）
+├── handbook.html / handbook_ch.html   # 中英文实验室规范、安全预案与国际学生科研实践手册
 ├── contact.html / _ch.html            # 联系页
 ├── members/
 │   └── index.html                     # 共用成员主页模板（?id=<id>&lang=cn）

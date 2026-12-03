@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI4Rad Lab Handbook — Laboratory Code of Conduct, Equipment Operating Procedures, Maintenance & Bilingual Signage, Safety & Emergency Protocols, Onboarding Safety Training, and International Student Research Practice Program.">
+  <title>Handbook &amp; Safety · AI4Rad Lab</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand/vi/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/brand/vi/favicon-64.png">
+  <link rel="apple-touch-icon" href="images/brand/vi/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261203">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./" class="nav__brand">
+        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" class="nav__brand-logo logo-dark">
+        <span class="nav__brand-text">AI4Rad Lab</span>
+      </a>
+      <div class="nav__links">
+        <a href="./" class="nav__link">Home</a>
+        <a href="./about.html" class="nav__link">About</a>
+        <a href="./team.html" class="nav__link">Team</a>
+        <a href="./publications.html" class="nav__link">Publications</a>
+        <a href="./handbook.html" class="nav__link active">Handbook</a>
+        <a href="./contact.html" class="nav__link">Contact</a>
+        <a href="./handbook_ch.html" class="nav__link--lang">中文</a>
+      </div>
+      <button class="nav__theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    </div>
+  </nav>
+
+  <main class="wrapper">
+    <section class="hero reveal">
+      <span class="hero__eyebrow">Governance · Equipment SOPs · Safety · International Trainees</span>
+      <h1 class="hero__title">Lab Handbook, Safety &amp; International Practice</h1>
+      <p class="hero__subtitle">Official bilingual guidelines for AI4Rad Lab (Department of Interventional &amp; Diagnostic Radiology, Shanghai Sixth People's Hospital · Institute of Medical Imaging, Shanghai Jiao Tong University), covering laboratory regulations, equipment operating procedures, maintenance and bilingual signage, safety and emergency response protocols, mandatory onboarding safety training, and our International Student Research Practice Program.</p>
+
+      <nav class="team-jump" style="margin-top:22px;margin-bottom:0;" aria-label="Handbook sections">
+        <a class="team-jump__pill" href="#code-of-conduct">01 Code of Conduct</a>
+        <a class="team-jump__pill" href="#equipment-sop">02 Equipment SOPs</a>
+        <a class="team-jump__pill" href="#maintenance-labels">03 Maintenance &amp; Labels</a>
+        <a class="team-jump__pill" href="#safety-emergency">04 Safety &amp; Emergency</a>
+        <a class="team-jump__pill" href="#onboarding-training">05 Safety Onboarding</a>
+        <a class="team-jump__pill" href="#international-practice">06 International Students</a>
+      </nav>
+    </section>
+
+    <!-- 01 Laboratory Code of Conduct & Open Academic Status -->
+    <section id="code-of-conduct" class="reveal">
+      <h2 class="section-title">1. Laboratory Regulations &amp; Code of Conduct</h2>
+      <p class="section-lead">AI4Rad Lab is an <strong>open, non-classified academic research laboratory</strong> at Shanghai Jiao Tong University School of Medicine and Shanghai Sixth People's Hospital, welcoming domestic and international trainees for collaborative, reproducible medical imaging AI research.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-card__eyebrow">Research Integrity &amp; Data Ethics</span>
+          <h3 class="info-card__title">Open Science, IRB Compliance &amp; De-Identification</h3>
+          <ul class="hb-list">
+            <li><strong>Non-Classified Open Scope:</strong> All research projects, software toolchains, and training datasets in the laboratory are strictly non-classified academic studies. Processing or storing state-classified materials on lab systems is strictly prohibited.</li>
+            <li><strong>Ethics Approval &amp; Anonymization:</strong> Clinical CT, MRI, and DSA imaging cohorts used for research and student training operate under Hospital Institutional Review Board (IRB) approval with mandatory DICOM header de-identification prior to storage.</li>
+            <li><strong>Reproducibility &amp; Record Keeping:</strong> Source code is maintained under version control with documented random seeds, cohort splits, configuration files, and audit logs. Fabrication, falsification, or selective reporting is strictly prohibited.</li>
+          </ul>
+        </div>
+
+        <div class="info-card info-card--subtle">
+          <span class="info-card__eyebrow">Workspace &amp; Access Rules</span>
+          <h3 class="info-card__title">Access Control, Workstation Etiquette &amp; Conduct</h3>
+          <ul class="hb-list">
+            <li><strong>Registered Badge Access:</strong> All personnel — including international visiting students and short-term interns — must complete safety onboarding before receiving personal badge and compute credentials. Badge lending or unescorted visitor entry is prohibited.</li>
+            <li><strong>Clean Computing Environment:</strong> Keep workstations and server corridors clean and ventilated. Open beverage containers and food are prohibited next to server racks, GPU workstations, and diagnostic monitors.</li>
+            <li><strong>Screen Lock &amp; Energy Check:</strong> Lock workstation sessions (<code>Win+L</code> / <code>Ctrl+Cmd+Q</code>) whenever stepping away for more than 15 minutes; the last person leaving checks lighting, windows, and auxiliary power.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Equipment & Computing Platform Usage Guide -->
+    <section id="equipment-sop" class="reveal">
+      <h2 class="section-title">2. Equipment &amp; Computing Platform Operating Guide</h2>
+      <p class="section-lead">Bilingual Standard Operating Procedures (SOPs) are posted beside every server rack, storage array, and imaging workstation. Authorized users must follow the procedures below.</p>
+
+      <div class="info-grid info-grid--3">
+        <div class="info-card">
+          <span class="info-card__eyebrow">SOP-01 · HPC Compute Cluster</span>
+          <h3 class="info-card__title">100+ GPU Computing Cluster (&gt;100 kW)</h3>
+          <ul class="hb-list">
+            <li><strong>Authenticated Access:</strong> Connect exclusively via individual SSH keys over the campus/hospital secure network; never expose Jupyter or training ports to the public internet.</li>
+            <li><strong>Scheduled Container Execution:</strong> Submit multi-GPU jobs through the cluster scheduler inside isolated Docker or Conda environments; never run heavy compute jobs directly on login nodes.</li>
+            <li><strong>Resource Hygiene:</strong> Release idle GPU memory promptly after runs, and halt jobs immediately if GPU temperature exceeds 85°C or hardware ECC alerts appear.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="info-card__eyebrow">SOP-02 · Clinical Imaging Storage</span>
+          <h3 class="info-card__title">PB-Scale High-Speed Storage Array</h3>
+          <ul class="hb-list">
+            <li><strong>Tiered Permissions:</strong> Curated clinical imaging cohorts are mounted read-only; derived features and model checkpoints must be written to project-quota scratch volumes.</li>
+            <li><strong>Data Governance Boundary:</strong> De-identified hospital imaging cohorts must remain within authorized lab storage and compute nodes; copying clinical data to personal USB drives or public cloud services is strictly prohibited.</li>
+            <li><strong>Integrity Verification:</strong> Verify checksums when transferring large benchmark archives and archive milestone outputs systematically.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="info-card__eyebrow">SOP-03 · Imaging &amp; Simulation Workstations</span>
+          <h3 class="info-card__title">3D Reconstruction, Annotation &amp; CFD Terminals</h3>
+          <ul class="hb-list">
+            <li><strong>Standardized Toolchain:</strong> Pre-configured with 3D Slicer, ITK-SNAP, MONAI Label, and hemodynamic/biomechanical solvers alongside printed English–Chinese quick-start guides.</li>
+            <li><strong>Medical Display Care:</strong> Do not clean calibrated diagnostic monitors with alcohol or abrasive solvents, and do not alter factory DICOM GSDF luminance calibration profiles.</li>
+            <li><strong>Safe Shutdown:</strong> Sync segmentation masks to network storage daily; never force power-off during active disk writes or system updates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Maintenance Mechanism & Bilingual Equipment Signage -->
+    <section id="maintenance-labels" class="reveal">
+      <h2 class="section-title">3. Equipment Maintenance &amp; Bilingual Signage System</h2>
+      <p class="section-lead">AI4Rad Lab enforces a four-tier maintenance protocol paired with standardized <strong>English–Chinese physical asset labels</strong> beside every instrument and server rack, clearly displaying <strong>equipment name, asset ID, live operational status, and standard operating procedures (SOPs)</strong>.</p>
+
+      <div class="info-grid">
+        <div class="info-card info-card--subtle">
+          <span class="info-card__eyebrow">Preventive &amp; Corrective Care</span>
+          <h3 class="info-card__title">Equipment Maintenance Mechanism</h3>
+          <ul class="hb-list">
+            <li><strong>24/7 Automated Telemetry:</strong> Continuous monitoring of server-room temperature/humidity, UPS load, GPU thermal/power metrics, and storage RAID health with automated administrator alerts.</li>
+            <li><strong>Monthly Preventive Maintenance:</strong> Performed during the first working week of each month — air-filter cleaning, cooling airflow inspection, security patching, and backup verification recorded in a bilingual maintenance logbook.</li>
+            <li><strong>Tiered Fault Escalation:</strong> Software environment tickets receive response within 4 hours; hardware faults are immediately tagged with a red <em>Out of Service</em> lockout plate and escalated to vendor engineers within 24 hours.</li>
+          </ul>
+        </div>
+
+        <div class="info-card info-card--subtle">
+          <span class="info-card__eyebrow">Standardized Physical Signage</span>
+          <h3 class="info-card__title">Five Required Elements on Every Bilingual Label</h3>
+          <ul class="hb-list">
+            <li><strong>01 Bilingual Equipment Name:</strong> Official Chinese and English instrument titles.</li>
+            <li><strong>02 Asset &amp; Location ID:</strong> Matched to hospital and university inventory records.</li>
+            <li><strong>03 Tri-Color Status Indicator:</strong> Green (<em>Normal</em>), Amber (<em>Maintenance</em>), Red (<em>Out of Service</em>).</li>
+            <li><strong>04 Posted Bilingual SOP Summary:</strong> Laminated step-by-step operating rules and safety prohibitions mounted visibly beside the unit.</li>
+            <li><strong>05 English-Speaking Custodian Contact:</strong> Name, email, and extension of the responsible administrator.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="status-plate-grid" aria-label="Sample bilingual equipment signage plates">
+        <div class="status-plate">
+          <div class="status-plate__head">
+            <span class="status-badge status-badge--ok">NORMAL · 正常运行</span>
+            <span class="status-plate__id">AI4RAD-HPC-01</span>
+          </div>
+          <div class="status-plate__name">
+            High-Performance GPU Computing Cluster (Rack A)
+            <span class="status-plate__en">高性能人工智能算力集群（A 区机柜）</span>
+          </div>
+          <ul class="status-plate__rows">
+            <li><strong>Status：</strong>Online &amp; healthy. Authorized users may submit jobs per SOP-01.</li>
+            <li><strong>Quick SOP：</strong>SSH key login → Request GPU via scheduler → Run in container → Release VRAM.</li>
+            <li><strong>Custodian：</strong>Lab Technical Admin (EN/CN) · <code>zhangrp@sjtu.edu.cn</code></li>
+          </ul>
+        </div>
+
+        <div class="status-plate">
+          <div class="status-plate__head">
+            <span class="status-badge status-badge--maint">MAINTENANCE · 维护校准中</span>
+            <span class="status-plate__id">AI4RAD-WS-04</span>
+          </div>
+          <div class="status-plate__name">
+            3D Medical Imaging &amp; Hemodynamic Workstation
+            <span class="status-plate__en">三维医学影像分割与血流仿真工作站</span>
+          </div>
+          <ul class="status-plate__rows">
+            <li><strong>Status：</strong>Scheduled DICOM display calibration &amp; driver update. Do not power-cycle.</li>
+            <li><strong>Quick SOP：</strong>See laminated card <em>SOP-03 Workstation Guide</em> mounted on right panel.</li>
+            <li><strong>Expected Return：</strong>Resumes Green (Normal) status before 17:00 today.</li>
+          </ul>
+        </div>
+
+        <div class="status-plate">
+          <div class="status-plate__head">
+            <span class="status-badge status-badge--stop">OUT OF SERVICE · 停机检修</span>
+            <span class="status-plate__id">AI4RAD-NAS-B2</span>
+          </div>
+          <div class="status-plate__name">
+            Redundant Backup Storage Node (Sample Lockout)
+            <span class="status-plate__en">冗余备份存储节点（停机标识示例）</span>
+          </div>
+          <ul class="status-plate__rows">
+            <li><strong>Status：</strong>Hot-spare RAID drive replacement &amp; parity rebuild in progress.</li>
+            <li><strong>Warning：</strong>Do NOT power on or disconnect cables / 严禁合闸或拔插线缆.</li>
+            <li><strong>Contact：</strong>Notify lab equipment custodian for backup volume allocation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Safety Regulations & Emergency Response Plan -->
+    <section id="safety-emergency" class="reveal">
+      <h2 class="section-title">4. Safety Regulations &amp; Emergency Response Plan</h2>
+      <p class="section-lead">Laboratory layouts, electrical distribution, fire-suppression equipment, and evacuation signage comply strictly with national safety codes and Shanghai Sixth People's Hospital regulations, backed by bilingual emergency protocols.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-card__eyebrow">Facility &amp; Clinical Zone Safety</span>
+          <h3 class="info-card__title">Fire, Electrical &amp; Radiology Safety Regulations</h3>
+          <ul class="hb-list">
+            <li><strong>Code-Compliant Emergency Facilities:</strong> Equipped with clean-agent/CO₂ and dry-powder fire extinguishers, emergency lighting, illuminated bilingual exit signs, and a stocked first-aid kit; emergency corridors remain unobstructed at all times.</li>
+            <li><strong>High-Density Electrical Safety:</strong> The &gt;100 kW server room runs on dual industrial power feeds, UPS backup, and precision HVAC; daisy-chaining power strips, unauthorized high-wattage appliances, and battery charging are strictly forbidden.</li>
+            <li><strong>Hospital MRI &amp; Radiation Zone Safety:</strong> When observing clinical workflows in the Department of Radiology, trainees must obey radiation warning signs and MRI Zone III/IV screening rules — <strong>ferromagnetic objects, metallic implants/cards, and unapproved electronics are strictly prohibited inside MRI scanner rooms</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="info-card info-card--subtle">
+          <span class="info-card__eyebrow">24/7 Emergency Directory</span>
+          <h3 class="info-card__title">Emergency Contacts (Posted at Lab Entrance)</h3>
+          <ul class="hb-list">
+            <li><strong>Fire Emergency (China):</strong> <code>119</code> &amp; Hospital 24h Fire Control Center</li>
+            <li><strong>Medical Emergency:</strong> On-site Hospital Emergency Department Green Channel / <code>120</code> (600 Yishan Rd)</li>
+            <li><strong>Police / Security:</strong> <code>110</code> &amp; Hospital Campus Security Desk</li>
+            <li><strong>Lab Safety Officer (English / Chinese):</strong> <code>zhangrp@sjtu.edu.cn</code> · 24h mobile posted on entrance board</li>
+            <li><strong>International Student Liaison:</strong> SJTU School of Medicine Office of International Affairs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hb-table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>Incident Type</th>
+              <th>Immediate On-Site Response Procedure</th>
+              <th>Escalation &amp; Follow-Up</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fire or Smoke Alarm</strong></td>
+              <td>(1) Activate the nearest manual fire alarm pull station and cut non-emergency zone power; (2) Use only <strong>CO₂ or dry-powder extinguishers</strong> on incipient electrical fires (never use water); (3) Evacuate via stairwells following green bilingual exit signs to the outdoor assembly point (never use elevators).</td>
+              <td>Call Hospital Fire Control and <code>119</code> immediately; account for all domestic and international trainees and report to the Lab Leader.</td>
+            </tr>
+            <tr>
+              <td><strong>Electric Shock or Acute Medical Injury</strong></td>
+              <td>(1) Shut off power at the breaker or separate the conductor with a dry non-conductive tool before touching the person; (2) Administer first aid using the entrance kit and escort directly via the hospital's on-site Emergency Department green channel.</td>
+              <td>Immediate triage at Shanghai Sixth People's Hospital Emergency Dept (&lt;5 min on campus); notify faculty mentor and International Student Office.</td>
+            </tr>
+            <tr>
+              <td><strong>Server Overheating, Water Leak or Outage</strong></td>
+              <td>(1) Trigger graceful cluster shutdown during UPS holdover; (2) In case of HVAC condensation or water ingress, isolate affected rack power immediately and deploy absorbent barriers.</td>
+              <td>Post Red <em>Out of Service</em> tag, coordinate Hospital Facilities Engineering &amp; vendor inspection prior to power restoration.</td>
+            </tr>
+            <tr>
+              <td><strong>Cyber or Data Security Incident</strong></td>
+              <td>(1) Physically disconnect or firewall-isolate any node showing unauthorized access or abnormal outbound traffic; (2) Preserve system logs and memory state without formatting drives.</td>
+              <td>Report within 30 minutes to Lab Leader and Hospital Information Center; rotate credentials after root-cause audit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 05 Mandatory Safety Onboarding Program -->
+    <section id="onboarding-training" class="reveal">
+      <h2 class="section-title">5. Mandatory Safety Orientation for Incoming Personnel</h2>
+      <p class="section-lead">Every incoming lab member — including short- and long-term <strong>international visiting students</strong>, graduate students, postdoctoral fellows, and undergraduate interns — must complete our three-step safety certification before workspace or cluster access is granted.</p>
+
+      <div class="info-grid info-grid--3">
+        <div class="info-card">
+          <span class="info-card__eyebrow">Step 01 · Bilingual Orientation (2 Hours)</span>
+          <h3 class="info-card__title">Safety, MRI/Radiation &amp; Data Ethics Training</h3>
+          <p class="info-card__body">Delivered in English for international trainees using bilingual training modules covering national/hospital safety codes, electrical and fire prevention, MRI high-field and radiology zone precautions, and clinical data privacy compliance.</p>
+        </div>
+
+        <div class="info-card">
+          <span class="info-card__eyebrow">Step 02 · Walkthrough &amp; Assessment</span>
+          <h3 class="info-card__title">On-Site Drill &amp; Written Safety Quiz</h3>
+          <p class="info-card__body">Guided physical walkthrough locating emergency power shutoffs, CO₂ extinguishers, first-aid kits, and dual evacuation routes, followed by hands-on equipment SOP demonstration and a mandatory English/Chinese safety quiz (100% pass score required).</p>
+        </div>
+
+        <div class="info-card">
+          <span class="info-card__eyebrow">Step 03 · Signed Pledge &amp; Access</span>
+          <h3 class="info-card__title">Safety &amp; Confidentiality Agreement</h3>
+          <p class="info-card__body">Trainee and faculty supervisor co-sign the bilingual <em>Laboratory Safety &amp; Clinical Data Confidentiality Pledge</em>, register local emergency contacts and insurance details, and activate badge and GPU cluster credentials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 English-Medium Supervision & International Student Research Practice -->
+    <section id="international-practice" class="reveal">
+      <h2 class="section-title">6. English-Medium Mentorship &amp; International Student Research Practice</h2>
+      <p class="section-lead">As an internationalized medical–engineering research platform at Shanghai Jiao Tong University School of Medicine, AI4Rad Lab provides full English-medium academic supervision and administrative support for overseas students undertaking short-term or long-term research practice.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-card__eyebrow">English-Medium Environment</span>
+          <h3 class="info-card__title">Seamless English Teaching, Seminars &amp; Daily Support</h3>
+          <ul class="hb-list">
+            <li><strong>English-Medium Faculty Supervision:</strong> Our Lab Leader, independent PIs, and clinical radiologists publish extensively in leading international venues and conduct 1-on-1 project mentoring, imaging case reviews, code discussions, and manuscript advising fluently in English.</li>
+            <li><strong>Bilingual Seminars &amp; Documentation:</strong> Weekly journal clubs, project presentations, internal code repositories, dataset documentation, and workstation SOPs are maintained in English.</li>
+            <li><strong>Dedicated English Administrative &amp; Technical Support:</strong> English-proficient lab coordinators and cluster administrators guide international students through hospital registration, safety onboarding, computing environment setup, and daily campus coordination.</li>
+          </ul>
+        </div>
+
+        <div class="info-card info-card--subtle">
+          <span class="info-card__eyebrow">Long- &amp; Short-Term Rotations</span>
+          <h3 class="info-card__title">Research Practice Tracks for International Students</h3>
+          <ul class="hb-list">
+            <li><strong>Short-Term Research Practice (4–12 Weeks · Summer / Elective Rotation):</strong> Focused hands-on projects in 3D medical image segmentation, multimodal LLM clinical prompting, or quantitative imaging biomarker analysis, concluding with an English technical report and seminar presentation.</li>
+            <li><strong>Long-Term Research Practice (6–12 Months · Visiting / Thesis Research):</strong> In-depth research on 3D CT/MRI vision foundation models, multi-agent clinical MLLMs, physics-informed vascular hemodynamics (PINNs / CFD), or multicenter reader studies toward co-authored peer-reviewed publications.</li>
+            <li><strong>How to Apply:</strong> Prospective international students and partner institutions are welcome to email a CV, academic transcript, and preferred practice dates/topics to <a href="mailto:zhangrp@sjtu.edu.cn">zhangrp@sjtu.edu.cn</a> or <a href="mailto:liyuehua77@sjtu.edu.cn">liyuehua77@sjtu.edu.cn</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="images/brand/team-logo.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-dark">
+      <p class="footer__brand-cap"><span class="footer__brand-intro">Medical Imaging AI Lab · Department of Radiology, Shanghai Sixth People's Hospital · SJTU School of Medicine</span><span class="footer__brand-vision">Clinical decision support · Quantitative imaging · Physiological &amp; pathological mechanisms</span></p>
+    </div>
+    <div class="footer__links">
+      <a href="./">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./team.html">Team</a>
+      <a href="./publications.html">Publications</a>
+      <a href="./handbook.html">Handbook</a>
+      <a href="./contact.html">Contact</a>
+      <a href="mailto:zhangrp@sjtu.edu.cn">Email</a>
+      <a href="https://github.com/AI4Rad-SSPH" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footer__meta">AI4Rad Lab · Department of Radiology · Shanghai Sixth People's Hospital · &copy; 2026</p>
+    <div class="footer__affil">
+      <span class="footer__affil-cap">Affiliated Institutions</span>
+      <div class="footer__affil-logos">
+        <img src="images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" class="a-ssph">
+        <span class="footer__affil-sep" aria-hidden="true"></span>
+        <img src="images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" class="a-sjtu">
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261203"></script>
+</body>
+</html>

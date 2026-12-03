@@ -1,0 +1,48 @@
+{
+  "id": "cgtc-constraint-guided-training-control",
+  "title": "Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning",
+  "authors_text": "Yao Zeng, Zhuo Li, Mengfei Wang, Qiang Sun, Shangbo Du, Yuehua Li, Ruipeng Zhang",
+  "author_ids": [
+    "yao-zeng",
+    "zhuo-li",
+    "mengfei-wang",
+    "qiang-sun",
+    "shangbo-du",
+    "yuehua-li",
+    "ruipeng-zhang"
+  ],
+  "type": "conference",
+  "year": 2027,
+  "venue": "AAAI, 2027",
+  "status": "accepted",
+  "published_date": "2026-12-01",
+  "doi": "",
+  "links": {},
+  "topic": [
+    "Physics-Informed Learning",
+    "Vascular Imaging",
+    "Hemodynamics",
+    "Deep Learning"
+  ],
+  "tags": [
+    {
+      "label": "CCF-A",
+      "kind": "ccf"
+    }
+  ],
+  "abstract": "Integrating physical laws into deep learning offers a powerful paradigm for scientifically consistent modeling; however, in supervised settings, enforcing these constraints via physical residuals often introduces stiff gradients that destabilize optimization and drive predictions toward trivial low-magnitude solutions on complex geometries. We propose Constraint-Guided Training Control (CGTC), a lightweight training-time controller combining a supervision-centered safe-cone guard with log-domain feedback and event-triggered corrective actions to regulate both step-level auxiliary influence and long-horizon residual pressure for robust vascular flow prediction and physics-regularized learning.",
+  "lab": true,
+  "featured": true,
+  "author_roles": {
+    "yao-zeng": [
+      "first"
+    ],
+    "yuehua-li": [
+      "co_corresponding"
+    ],
+    "ruipeng-zhang": [
+      "co_corresponding"
+    ]
+  },
+  "authorship_source": "AAAI-27 Main Technical Track OpenReview acceptance record (Submission #4469, Decision: Accept, 01 Dec 2026)"
+}
