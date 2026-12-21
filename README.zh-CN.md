@@ -11,6 +11,8 @@
 
 # AI4Rad Lab · 医学影像人工智能
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 **医学影像人工智能实验室**<br>
 上海交通大学医学院附属第六人民医院 放射介入科 ·
 上海交通大学医学院

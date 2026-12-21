@@ -11,6 +11,8 @@
 
 # AI4Rad Lab · Medical Imaging AI
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 **Medical Imaging Artificial Intelligence Laboratory**<br>
 Department of Radiology, Shanghai Sixth People's Hospital ·
 Shanghai Jiao Tong University School of Medicine
