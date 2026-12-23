@@ -40,6 +40,7 @@ MANIFEST_FIELDS = [
     "id", "file", "title", "authors_text", "author_ids",
     "type", "year", "venue", "cover", "tags", "doi", "links",
     "topic", "featured", "abstract", "lab", "status", "published_date", "author_roles",
+    "decision", "tldr", "tldr_cn", "abstract_cn", "bibtex",
 ]
 
 
