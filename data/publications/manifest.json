@@ -57,14 +57,7 @@
       "ruipeng-zhang": [
         "co_corresponding"
       ]
-    },
-    "decision": "Oral Presentation",
-    "tldr": "CGTC actively regulates auxiliary physics pressure during supervised learning, transforming unstable physics regularization into a controllable and robust mechanism for vascular flow prediction.",
-    "tldr_cn": "CGTC 在监督学习过程中主动调节辅助物理约束压力，将不稳定的物理正则化转化为面向血管流场预测的可控、稳健机制。",
-    "abstract_cn": "将物理规律融入深度学习为实现科学一致建模提供了强大范式；然而在监督学习场景中，通过物理残差施加这些约束往往会引入刚性梯度，导致优化不稳定，并在复杂几何上使预测趋向低幅值的平凡解。现有多目标策略通常只进行被动平衡——缓解局部梯度冲突，却未约束辅助目标在长时程上的累积影响。为弥补这一局限，我们提出约束引导训练控制（Constraint-Guided Training Control, CGTC），一种面向稳健物理正则化学习的轻量级训练时控制器。CGTC 将监督中心的安全锥守卫与对数域反馈及事件触发式纠偏动作相结合，同时调节步级辅助目标影响与长时程残差压力。在公开 Aneumo 基准上与十一种代表性 PINN 优化及多目标学习基线的大量实验表明，CGTC 能有效防止流场坍塌，并显著提升尾部敏感的物理一致性。跨多种点云架构与解剖设置的评估，以及在 PDEBench 上的受控实验进一步表明，CGTC 能够保持预测保真度，并维持稳定且高性价比的物理—精度权衡。",
-    "bibtex": "@inproceedings{zeng2027cgtc,\n  title     = {{Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning}},\n  author    = {Zeng, Yao and Li, Zhuo and Wang, Mengfei and Sun, Qiang and Du, Shangbo and Li, Yuehua and Zhang, Ruipeng},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year      = {2027},\n  note      = {Oral Presentation},\n  url       = {https://openreview.net/forum?id=tWdzmbTD1x}\n}",
-    "license": "CC BY 4.0",
-    "authorship_source": "OpenReview Submission #4469 (https://openreview.net/forum?id=tWdzmbTD1x); AAAI 2027 Program Chairs notification, 2026-12-23: Oral Presentation"
+    }
   },
   {
     "file": "llm-report-carotid-plaque-aha-classification.json",
