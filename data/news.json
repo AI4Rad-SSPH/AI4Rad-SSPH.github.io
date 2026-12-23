@@ -1,9 +1,19 @@
 [
   {
     "date": "2026.12",
-    "text_en": "Our paper “Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning” (CGTC) was accepted to the AAAI 2027 Main Technical Track (CCF-A), introducing active training-time physics regulation for robust vascular flow prediction.",
-    "text_cn": "团队论文《Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning》（CGTC）被人工智能顶会 AAAI 2027 主赛道（CCF-A 类）接收，提出面向血管血流预测等物理约束学习的动态训练控制框架。",
+    "text_en": "Our paper “Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning” (CGTC) was accepted to AAAI 2027 (CCF-A) as an Oral Presentation, introducing active training-time physics regulation for robust vascular flow prediction.",
+    "text_cn": "团队论文《Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning》（CGTC）被人工智能顶会 AAAI 2027（CCF-A 类）录用为 Oral Presentation（口头报告），提出面向血管血流预测等物理约束学习的动态训练控制框架。",
     "links": [
+      {
+        "href": "https://openreview.net/forum?id=tWdzmbTD1x",
+        "label_en": "OpenReview",
+        "label_cn": "OpenReview"
+      },
+      {
+        "href": "https://github.com/AI4Rad-SSPH/CGTC",
+        "label_en": "Code",
+        "label_cn": "代码"
+      },
       {
         "href": "publications.html",
         "href_cn": "publications_ch.html",

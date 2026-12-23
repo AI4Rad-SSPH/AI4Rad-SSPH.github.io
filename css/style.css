@@ -1378,6 +1378,11 @@ a:hover { color: var(--ai4rad-blue); }
   letter-spacing: 0.04em;
 }
 .pub-link:hover { color: var(--text-primary); text-decoration: underline; }
+.pub-tldr { font-size: var(--fs-meta); color: var(--text-secondary); line-height: 1.6; margin-top: 6px; }
+.pub-tldr strong { color: var(--ai4rad-teal-dark); font-weight: 700; margin-right: 4px; }
+.pub-abstract-details { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-light); }
+.pub-abstract-details summary { cursor: pointer; font-size: var(--fs-micro); font-weight: 700; color: var(--ai4rad-teal-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+.pub-abstract-details .pub-abstract { border-top: none; padding-top: 6px; margin-top: 4px; }
 .pub-abstract { font-size: var(--fs-meta); color: var(--text-secondary); line-height: 1.6; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-light); }
 .pub-empty { text-align: center; color: var(--text-muted); padding: 60px 0; list-style: none; grid-column: 1 / -1; }
 

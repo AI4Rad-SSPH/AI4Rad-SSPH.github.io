@@ -24,5 +24,19 @@
     "医学图像配准与多器官分割",
     "纵向与多时相腹部 CT 分析",
     "肿瘤治疗疗效的定量评估"
+  ],
+  "news_en": [
+    {
+      "date": "Dec 2026",
+      "highlight": true,
+      "text": "Co-authored paper <strong>CGTC</strong> accepted to <strong>AAAI 2027</strong> as an <strong>Oral Presentation</strong> (CCF-A)."
+    }
+  ],
+  "news_cn": [
+    {
+      "date": "2026年12月",
+      "highlight": true,
+      "text": "合作论文 <strong>CGTC</strong> 被 <strong>AAAI 2027</strong> 录用为 <strong>Oral Presentation（口头报告）</strong>（CCF-A 类）。"
+    }
   ]
 }

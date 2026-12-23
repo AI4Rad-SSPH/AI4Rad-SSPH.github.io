@@ -218,17 +218,27 @@
       }).join('') + '</div>';
     }
 
-    // links row: pdf, code, project, pages, doi — in a stable order
-    var order = ['pdf', 'code', 'project', 'pages', 'doi', 'video'];
+    // links row: pdf, code, project, pages, doi, video, bibtex — in a stable order
+    var order = ['pdf', 'code', 'project', 'pages', 'doi', 'video', 'bibtex'];
     var links = p.links || {};
-    var linkLabels = { pdf: ['PDF', 'PDF'], code: ['Code', '代码'], project: ['Project', '项目'], pages: ['Paper', '论文'], doi: ['DOI', 'DOI'], video: ['Video', '视频'] };
+    var linkLabels = { pdf: ['PDF', 'PDF'], code: ['Code', '代码'], project: ['Project', '项目'], pages: ['Paper', '论文'], doi: ['DOI', 'DOI'], video: ['Video', '视频'], bibtex: ['BibTeX', 'BibTeX'] };
     var linkHtml = order.filter(function (k) { return links[k]; }).map(function (k) {
-      return '<a class="pub-link pub-link--' + k + '" href="' + escAttr(links[k]) +
+      return '<a class="pub-link pub-link--' + k + '" href="' + escAttr(assetRoot(links[k])) +
              '" target="_blank" rel="noopener">' + linkLabels[k][lang === 'cn' ? 1 : 0] + '</a>';
     }).join('');
     if (linkHtml) h += '<div class="pub-links">' + linkHtml + '</div>';
 
-    if (p.abstract) h += '<p class="pub-abstract">' + esc(p.abstract) + '</p>';
+    var tldr = lang === 'cn' ? (p.tldr_cn || p.tldr) : p.tldr;
+    if (tldr) h += '<p class="pub-tldr"><strong>TL;DR</strong> ' + esc(tldr) + '</p>';
+    var abstract = lang === 'cn' ? (p.abstract_cn || p.abstract) : p.abstract;
+    if (abstract) {
+      if (abstract.length > (lang === 'cn' ? 300 : 700)) {
+        h += '<details class="pub-abstract-details"><summary>' + (lang === 'cn' ? '展开摘要' : 'Abstract') +
+             '</summary><p class="pub-abstract">' + esc(abstract) + '</p></details>';
+      } else {
+        h += '<p class="pub-abstract">' + esc(abstract) + '</p>';
+      }
+    }
     h += '</div></li>';
     return h;
   }
