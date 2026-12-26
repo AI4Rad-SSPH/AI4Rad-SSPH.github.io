@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI4Rad Lab member profile.">
   <title>Member · AI4Rad Lab</title>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="../images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="../images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="../images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20261223a">
+  <script>(function(){try{var t=localStorage.getItem('ai4rad-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261226a">
   <style>
-    /* Member profile — the only page that renders .mp-*; styles live here, with
-       sizes driven by the shared --fs-* / clamp tokens in css/style.css so this
-       page scales (phone → 4K) on the same logic as the rest of the site.
-       Publications render as shared .pub-card (styled in css/style.css). */
+    /* Member profile — sizes driven by shared --fs-* / clamp tokens in css/style.css */
     .mp-profile { --mp-photo-w: clamp(184px, 15vw, 300px); display: grid; grid-template-columns: minmax(0, 1fr) var(--mp-photo-w); gap: clamp(28px, 4vw, 56px); align-items: start; padding: clamp(28px, 4vw, 56px) 0 32px; }
     .mp-profile > div:first-child { min-width: 0; }
     .mp-photo-wrap { width: var(--mp-photo-w); aspect-ratio: 3 / 4; }
-    .mp-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .mp-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
     .mp-avatar-fallback { width: 100%; height: 100%; border-radius: var(--radius-md); background: var(--ai4rad-teal-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
     .mp-avatar-fallback .avatar-ph { font-size: clamp(2.2rem, 1.4rem + 2vw, 3.4rem); border-radius: var(--radius-md); }
     .mp-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-meta); font-weight: 500; color: var(--text-muted); margin-bottom: 20px; }
@@ -26,7 +26,11 @@
     .mp-name-sub { font-size: var(--fs-lead); color: var(--text-secondary); margin-left: 8px; }
     .mp-title { font-size: var(--fs-meta); font-weight: 600; color: var(--ai4rad-teal-dark); text-transform: uppercase; letter-spacing: 0.06em; margin: 10px 0 16px; }
     .mp-bio { color: var(--text-secondary); font-size: var(--fs-copy); line-height: 1.78; }
-    .mp-contacts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: var(--fs-meta); font-weight: 500; }
+    .mp-contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; font-size: var(--fs-meta); font-weight: 500; }
+    .mp-contacts a { padding: 4px 12px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); }
+    .mp-contacts a:hover { border-color: var(--ai4rad-teal); color: var(--ai4rad-teal-dark); background: var(--ai4rad-teal-soft); }
+    .mp-pub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 18px; margin-top: var(--space-section); margin-bottom: 18px; }
+    .mp-pub-head .section-title { margin: 0; }
     .mp-interests { list-style: none; padding: 0; margin: 0; }
     .mp-interests li { position: relative; padding: 8px 0 8px 20px; color: var(--text-secondary); font-size: var(--fs-copy); line-height: 1.65; }
     .mp-interests li::before { content: '—'; position: absolute; left: 0; color: var(--ai4rad-teal); font-weight: 500; }
@@ -41,8 +45,6 @@
     @media (max-width: 768px) {
       .mp-profile { grid-template-columns: 1fr; gap: 24px; padding: 24px 0 12px; }
       .mp-photo-wrap { order: -1; width: clamp(160px, 52vw, 200px); margin: 0 auto; }
-      /* Center the short header lines, but keep the multi-line bio left-aligned
-         for readability (centered paragraphs are hard to scan). */
       .mp-name, .mp-name-sub { text-align: center; }
       .mp-name-sub { display: block; margin: 4px 0 0; }
       .mp-title, .mp-contacts { justify-content: center; text-align: center; }
@@ -50,10 +52,11 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <nav class="nav">
     <div class="nav__inner">
       <a href="../" class="nav__brand">
-        <img src="../images/brand/vi/logo-mark-light.svg" alt="AI4Rad" class="nav__brand-logo logo-light"><img src="../images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" class="nav__brand-logo logo-dark">
+        <img src="../images/brand/vi/logo-mark-light.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-light"><img src="../images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-dark">
         <span class="nav__brand-text">AI4Rad Lab</span>
       </a>
       <div class="nav__links">
@@ -68,7 +71,7 @@
     </div>
   </nav>
 
-  <main class="wrapper">
+  <main id="main-content" class="wrapper">
     <div id="mp-root">
       <p class="mp-empty">Loading…</p>
     </div>
@@ -76,7 +79,7 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="../images/brand/team-logo.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-light"><img src="../images/brand/team-logo-dark.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-dark">
+      <img src="../images/brand/team-logo.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-light"><img src="../images/brand/team-logo-dark.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-dark">
       <p class="footer__brand-cap"><span class="footer__brand-intro">Medical Imaging AI Lab · Department of Radiology, Shanghai Sixth People's Hospital · SJTU School of Medicine</span><span class="footer__brand-vision">Clinical decision support · Quantitative imaging · Physiological &amp; pathological mechanisms</span></p>
     </div>
     <div class="footer__links">
@@ -89,15 +92,15 @@
     <div class="footer__affil">
       <span class="footer__affil-cap">Affiliated Institutions</span>
       <div class="footer__affil-logos">
-        <img src="../images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" class="a-ssph">
+        <img src="../images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" width="380" height="92" loading="lazy" decoding="async" class="a-ssph">
         <span class="footer__affil-sep" aria-hidden="true"></span>
-        <img src="../images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" class="a-sjtu">
+        <img src="../images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" width="253" height="56" loading="lazy" decoding="async" class="a-sjtu">
       </div>
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261223a"></script>
-  <script src="../js/pub.js?v=20261223a"></script>
+  <script src="../js/main.js?v=20261226a"></script>
+  <script src="../js/pub.js?v=20261226a"></script>
   <script>
   (function(){
     var params = new URLSearchParams(location.search);
@@ -111,6 +114,7 @@
 
     function t(en, cn){ return lang === 'cn' ? cn : en; }
     var teamHref = lang === 'cn' ? '../team_ch.html' : '../team.html';
+    var pubHref = lang === 'cn' ? '../publications_ch.html' : '../publications.html';
     document.documentElement.setAttribute('lang', lang === 'cn' ? 'zh-CN' : 'en');
     var navPages = [
       ['../', '../index_ch.html', 'Home', '首页'],
@@ -159,14 +163,14 @@
     function renderPhoto(m) {
       if (m.photo) {
         var initials = esc(memberInitials(m));
-        return '<img class="mp-photo" src="' + asset(m.photo) + '" alt="' + esc(t(m.name_en, m.name_cn)) + '" loading="lazy"><div class="mp-avatar-fallback" style="display:none;"><div class="avatar-ph" aria-hidden="true">' + initials + '</div></div>';
+        return '<img class="mp-photo" src="' + asset(m.photo) + '" alt="' + esc(t(m.name_en, m.name_cn)) + '" loading="lazy" decoding="async"><div class="mp-avatar-fallback" style="display:none;"><div class="avatar-ph" aria-hidden="true">' + initials + '</div></div>';
       }
       return '<div class="mp-avatar-fallback"><div class="avatar-ph" aria-hidden="true">' + memberInitials(m) + '</div></div>';
     }
 
     if (!id) { root.innerHTML = '<p class="mp-empty">' + t('No member specified.', '未指定成员。') + ' <a href="' + teamHref + '">' + t('Back to the team page →', '返回团队页面 →') + '</a></p>'; return; }
 
-    fetch('../data/members/' + id + '.json?v=20261223a')
+    fetch('../data/members/' + id + '.json?v=20261226a')
       .then(function(r){ if (!r.ok) throw new Error('not found'); return r.json(); })
       .then(function(m){ render(m); })
       .catch(function(){
@@ -232,9 +236,7 @@
 
       html += '<section class="reveal" id="mp-news" hidden></section>';
 
-      // Publications: rendered from the shared manifest, filtered to this member.
-      // Falls back to any legacy embedded publications if manifest is unavailable.
-      html += '<section class="reveal" id="mp-pubs">' + sectionHead(t('Publications', '论文成果')) + '</section>';
+      html += '<section class="reveal" id="mp-pubs"><div class="mp-pub-head"><h2 class="section-title">' + t('Publications', '论文成果') + '</h2><a id="mp-pub-filter-link" class="section-more" href="' + pubHref + '?author=' + encodeURIComponent(m.id) + '" hidden></a></div></section>';
 
       var awards = t(m.awards_en, m.awards_cn);
       if (awards && awards.length) {
@@ -250,12 +252,9 @@
 
       root.innerHTML = html;
 
-      // Paper lists include all authors; news includes only verified key roles.
       (function () {
         var pubSec = document.getElementById('mp-pubs');
         if (!pubSec) return;
-        // Build {id:{en,cn}} member map from team.json so author names can be
-        // hyperlinked and the current member highlighted.
         function fetchJson(url) {
           return fetch(url).then(function (r) { return r.ok ? r.json() : null; })
             .catch(function () { return null; });
@@ -263,9 +262,9 @@
         if (!window.Pub) { pubSec.remove(); return; }
         renderNews(Pub.memberNews(m, [], [], lang));
         Promise.all([
-          fetchJson('../data/publications/manifest.json?v=20261223a'),
-          fetchJson('../data/team.json?v=20261223a'),
-          fetchJson('../data/news.json?v=20261223a')
+          fetchJson('../data/publications/manifest.json?v=20261226a'),
+          fetchJson('../data/team.json?v=20261226a'),
+          fetchJson('../data/news.json?v=20261226a')
         ]).then(function (res) {
           var papers = res[0] || [];
           var team = res[1] || {};
@@ -281,13 +280,21 @@
             return (p.author_ids || []).indexOf(m.id) >= 0;
           });
           if (!mine.length) { pubSec.remove(); return; }
-          // newest first
+          var labMineCount = mine.filter(function (p) { return p.lab !== false; }).length;
+          var filterLink = document.getElementById('mp-pub-filter-link');
+          if (filterLink && labMineCount > 0) {
+            filterLink.hidden = false;
+            filterLink.textContent = t(
+              'Filter in Lab Publications (' + labMineCount + ') →',
+              '在实验室论文库中筛选（' + labMineCount + ' 篇）→'
+            );
+          }
           mine.sort(function (a, b) {
             return (b.year || 0) - (a.year || 0) || (b.published_date || '').localeCompare(a.published_date || '');
           });
-          pubSec.innerHTML += '<ul class="pub-list pub-list--cards">' +
+          pubSec.insertAdjacentHTML('beforeend', '<ul class="pub-list pub-list--cards">' +
             mine.map(function (p) { return window.Pub.renderCard(p, lang, ctx); }).join('') +
-            '</ul>';
+            '</ul>');
           pubSec.classList.add('visible');
         }).catch(function () { pubSec.remove(); });
       })();

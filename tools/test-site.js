@@ -269,6 +269,36 @@ check('Real member news matches verified roles in both languages without duplica
     assert.deepEqual(paper.author_roles, source.author_roles);
   }
 });
+check('BibTeX builder preserves inline BibTeX and synthesizes clean href-free copy controls', () => {
+  const cgtc = JSON.parse(fs.readFileSync(path.join(root, 'data/publications/cgtc-constraint-guided-training-control.json'), 'utf8'));
+  assert.equal(sandbox.Pub.buildBibtex(cgtc), cgtc.bibtex.trim());
+  const bonecot = JSON.parse(fs.readFileSync(path.join(root, 'data/publications/bonecot-skeleton-foundation-model.json'), 'utf8'));
+  const synth = sandbox.Pub.buildBibtex(bonecot);
+  assert.match(synth, /^@article\{/);
+  assert.doesNotMatch(synth, /[*#]|<em>/);
+  assert.match(synth, /doi\s*=\s*\{10\.1038\/s41551-026-01736-1\}/);
+  const card = sandbox.Pub.renderCard(bonecot, 'cn');
+  assert.match(card, /<button type="button" class="pub-btn-bib"/);
+});
+check('Research pillar and highlight facets classify and reset cleanly', () => {
+  const elements = { '.filters': { innerHTML: '' }, '.pub-list': { innerHTML: '' }, '.filter-count': { textContent: '' } };
+  const handlers = {};
+  const filterRoot = { querySelector: key => elements[key], addEventListener: (event, handler) => { handlers[event] = handler; } };
+  const previous = sandbox.document.getElementById;
+  sandbox.document.getElementById = id => id === 'pillar-test' ? filterRoot : previous(id);
+  const papers = [
+    { title: 'CGTC flow control', type: 'conference', status: 'accepted', decision: 'Oral Presentation', year: 2027, topic: ['Physics-Informed Learning', 'Hemodynamics'], featured: true, tags: [{ kind: 'ccf', label: 'CCF-A' }, { kind: 'award', label: 'Oral Presentation' }], links: { code: 'https://github.com/AI4Rad-SSPH/CGTC' } },
+    { title: 'Foundation CT backbone', type: 'journal', year: 2026, topic: ['Foundation Models'], featured: false, tags: [{ kind: 'jcr', label: 'Q2' }], links: {} }
+  ];
+  sandbox.Pub.initFilter('pillar-test', papers, 'en');
+  assert.equal(elements['.filter-count'].textContent, '2 papers');
+  handlers.click({ target: { closest: sel => sel === '.chip' ? { dataset: { facet: 'pillar', value: 'sim' } } : null } });
+  assert.equal(elements['.filter-count'].textContent, '1 paper');
+  assert.match(elements['.filters'].innerHTML, /filter-reset-btn/);
+  handlers.click({ target: { closest: sel => sel === '.filter-reset-btn' ? { dataset: { action: 'reset' } } : null } });
+  assert.equal(elements['.filter-count'].textContent, '2 papers');
+  sandbox.document.getElementById = previous;
+});
 check('All page scripts compile', () => {
   const pages = fs.readdirSync(root).filter(file => file.endsWith('.html')).concat('members/index.html');
   for (const file of pages) {

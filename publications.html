@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI4Rad Lab publications — peer-reviewed journal papers, open benchmarks, and accepted studies in medical imaging AI.">
   <title>Publications · AI4Rad Lab</title>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261223a">
+  <script>(function(){try{var t=localStorage.getItem('ai4rad-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <nav class="nav">
     <div class="nav__inner">
       <a href="./" class="nav__brand">
-        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" class="nav__brand-logo logo-dark">
+        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-dark">
         <span class="nav__brand-text">AI4Rad Lab</span>
       </a>
       <div class="nav__links">
@@ -29,11 +33,11 @@
     </div>
   </nav>
 
-  <main class="wrapper">
+  <main id="main-content" class="wrapper">
     <section class="hero reveal">
       <span class="hero__eyebrow">Peer-Reviewed Research &amp; Datasets</span>
       <h1 class="hero__title">Publications</h1>
-      <p class="hero__subtitle">Research publications from AI4Rad Lab, including accepted articles awaiting formal issue assignment. See also Prof. Yuehua Li’s <a href="https://scholar.google.com/citations?user=zj4WqewAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <p class="hero__subtitle">Research publications from AI4Rad Lab, including accepted articles awaiting formal issue assignment. Filter instantly by research direction, venue tier, year, or team author, and copy BibTeX citations in one click. See also Prof. Yuehua Li’s <a href="https://scholar.google.com/citations?user=zj4WqewAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
     </section>
 
     <div id="pub-root">
@@ -45,7 +49,7 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="images/brand/team-logo.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-dark">
+      <img src="images/brand/team-logo.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-dark">
       <p class="footer__brand-cap"><span class="footer__brand-intro">Medical Imaging AI Lab · Department of Radiology, Shanghai Sixth People's Hospital · SJTU School of Medicine</span><span class="footer__brand-vision">Clinical decision support · Quantitative imaging · Physiological &amp; pathological mechanisms</span></p>
     </div>
     <div class="footer__links">
@@ -61,20 +65,20 @@
     <div class="footer__affil">
       <span class="footer__affil-cap">Affiliated Institutions</span>
       <div class="footer__affil-logos">
-        <img src="images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" class="a-ssph">
+        <img src="images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" width="380" height="92" loading="lazy" decoding="async" class="a-ssph">
         <span class="footer__affil-sep" aria-hidden="true"></span>
-        <img src="images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" class="a-sjtu">
+        <img src="images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" width="253" height="56" loading="lazy" decoding="async" class="a-sjtu">
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261223a"></script>
-  <script src="js/pub.js?v=20261223a"></script>
+  <script src="js/main.js?v=20261226a"></script>
+  <script src="js/pub.js?v=20261226a"></script>
   <script>
   (function () {
     Promise.all([
-      fetch('data/publications/manifest.json?v=20261223a').then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); }),
-      fetch('data/team.json?v=20261223a').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch('data/publications/manifest.json?v=20261226a').then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); }),
+      fetch('data/team.json?v=20261226a').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       var papers = res[0], team = res[1] || {};
       papers = papers.filter(function (p) { return p.lab !== false; });

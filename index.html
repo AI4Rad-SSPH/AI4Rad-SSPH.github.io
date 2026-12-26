@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI4Rad Lab — Medical imaging AI research in the Department of Radiology at Shanghai Sixth People's Hospital, Shanghai Jiao Tong University School of Medicine.">
   <title>AI4Rad Lab · Medical Imaging AI</title>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261223a">
+  <script>(function(){try{var t=localStorage.getItem('ai4rad-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <nav class="nav">
     <div class="nav__inner">
       <a href="./" class="nav__brand">
-        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" class="nav__brand-logo logo-dark">
+        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-dark">
         <span class="nav__brand-text">AI4Rad Lab</span>
       </a>
       <div class="nav__links">
@@ -29,7 +33,7 @@
     </div>
   </nav>
 
-  <main class="wrapper">
+  <main id="main-content" class="wrapper">
     <section class="hero hero--home reveal">
       <div class="hero--home__panel">
         <div class="hero--home__top">
@@ -46,7 +50,7 @@
             </div>
           </div>
           <div class="hero__brand-badge">
-            <img class="hero__emblem logo-light" src="images/brand/team-logo.svg" alt="AI4Rad Lab"><img class="hero__emblem logo-dark" src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab">
+            <img class="hero__emblem logo-light" src="images/brand/team-logo.svg" alt="AI4Rad Lab" width="520" height="560" decoding="async"><img class="hero__emblem logo-dark" src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" width="520" height="560" decoding="async">
           </div>
         </div>
 
@@ -83,7 +87,7 @@
       <p class="section-lead">Our work examines how computational models represent medical images, integrate clinical context, restore fine anatomical detail, and connect image-derived structures with physiological function.</p>
 
       <div class="pillar-grid">
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="vfm">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">Vision Foundation Models</h3>
             <span class="pillar-card__idx">01</span>
@@ -94,9 +98,13 @@
             <span class="pillar-card__tag">Segmentation &amp; Triage</span>
             <span class="pillar-card__tag">Domain Generalization</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">Click card to highlight projects</span>
+            <a href="./publications.html?pillar=vfm" class="pillar-card__action">Explore papers →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="mllm">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">Multimodal Large Language Models</h3>
             <span class="pillar-card__idx">02</span>
@@ -107,9 +115,13 @@
             <span class="pillar-card__tag">Structured Reports</span>
             <span class="pillar-card__tag">Multi-Reader Evaluation</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">Click card to highlight projects</span>
+            <a href="./publications.html?pillar=mllm" class="pillar-card__action">Explore papers →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="recon">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">Image Generation &amp; Reconstruction</h3>
             <span class="pillar-card__idx">03</span>
@@ -120,9 +132,13 @@
             <span class="pillar-card__tag">Low-Dose Restoration</span>
             <span class="pillar-card__tag">Cross-Modal Synthesis</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">Click card to highlight projects</span>
+            <a href="./publications.html?pillar=recon" class="pillar-card__action">Explore papers →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="sim">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">Spatial Intelligence &amp; Physical Simulation</h3>
             <span class="pillar-card__idx">04</span>
@@ -133,6 +149,10 @@
             <span class="pillar-card__tag">3D Shape Modeling</span>
             <span class="pillar-card__tag">MSK Biomechanics</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">Click card to highlight projects</span>
+            <a href="./publications.html?pillar=sim" class="pillar-card__action">Explore papers →</a>
+          </div>
         </article>
       </div>
 
@@ -142,13 +162,13 @@
           <a href="./about.html#clinical-domains" class="clinical-band__link">Details in About →</a>
         </div>
         <ul class="clinical-pills">
-          <li>Pan-Vascular &amp; Hemodynamic Imaging</li>
-          <li>Musculoskeletal &amp; Bone Quantification</li>
-          <li>Oncologic Imaging &amp; Whole-Body Metastasis</li>
-          <li>Emergency &amp; Acute Abdominal Imaging</li>
-          <li>Longitudinal Chronic Disease Cohorts</li>
-          <li>Radiology Education &amp; Reporting Feedback</li>
-          <li>Emerging Imaging Technologies &amp; Translation</li>
+          <li><a href="./publications.html?q=Vascular">Pan-Vascular &amp; Hemodynamic Imaging</a></li>
+          <li><a href="./publications.html?q=Musculoskeletal">Musculoskeletal &amp; Bone Quantification</a></li>
+          <li><a href="./publications.html?q=Metastasis">Oncologic Imaging &amp; Whole-Body Metastasis</a></li>
+          <li><a href="./publications.html?q=Emergency">Emergency &amp; Acute Abdominal Imaging</a></li>
+          <li><a href="./about.html#clinical-domains">Longitudinal Chronic Disease Cohorts</a></li>
+          <li><a href="./publications.html?q=Reports">Radiology Education &amp; Reporting Feedback</a></li>
+          <li><a href="./about.html#clinical-domains">Emerging Imaging Technologies &amp; Translation</a></li>
         </ul>
       </div>
     </section>
@@ -159,6 +179,11 @@
         <a href="./publications.html" class="section-more">All publications →</a>
       </div>
 
+      <div class="pillar-filter-banner" id="pillar-filter-banner" role="status" aria-live="polite">
+        <span id="pillar-filter-text"></span>
+        <button type="button" class="pillar-filter-banner__reset" id="pillar-filter-reset">Show all</button>
+      </div>
+
       <div class="subsec-block">
         <div class="subsec-head">
           <h3 class="subsec-title">Foundation Models, Multimodal Reasoning &amp; Open Benchmarks <span class="subsec-badge">Representation &amp; Decision Systems</span></h3>
@@ -166,7 +191,7 @@
         <p class="subsec-desc">Large-scale representation learning, criteria-grounded clinical reasoning, and micro-architectural super-resolution validated across multicenter cohorts and structured radiologist reader studies.</p>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-pillars="vfm mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">Nature Biomedical Engineering · 2026</span>
               <span class="project-card__domain">Skeletal Foundation Model</span>
@@ -185,7 +210,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="vfm">
             <div class="project-card__meta">
               <span class="project-card__venue">Nature Communications · 2026</span>
               <span class="project-card__domain">Emergency CT Triage</span>
@@ -204,7 +229,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">npj Digital Medicine · 2026</span>
               <span class="project-card__domain">Multimodal Agentic MLLM</span>
@@ -221,7 +246,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">npj Digital Medicine · 2026</span>
               <span class="project-card__domain">Multicenter Report Benchmark</span>
@@ -239,7 +264,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="recon">
             <div class="project-card__meta">
               <span class="project-card__venue">Scientific Data · 2026</span>
               <span class="project-card__domain">Open Paired Dataset</span>
@@ -258,7 +283,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">J. Med. Internet Res. · 2026</span>
               <span class="project-card__domain">Emergency Clinical Reasoning</span>
@@ -286,12 +311,12 @@
         <p class="subsec-desc">Combining 3D vascular geometry, hemodynamic constraints, biomechanical trajectory simulation, and multi-reader clinical studies across vascular, cardiopulmonary, and musculoskeletal disorders.</p>
 
         <div class="project-grid">
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
-              <span class="project-card__venue">AAAI 2027 · Oral · CCF-A</span>
+              <span class="project-card__venue project-card__venue--oral">AAAI 2027 · Oral · CCF-A</span>
               <span class="project-card__domain">Physics-Regularized DL · Hemodynamics</span>
             </div>
-            <h4 class="project-card__title"><a href="./publications.html">CGTC: Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning</a></h4>
+            <h4 class="project-card__title"><a href="./publications.html?q=CGTC">CGTC: Constraint-Guided Training Control: Hierarchical Constraints and Feedback Cooling for Stabilizing Multi-Objective Co-Learning</a></h4>
             <p class="project-card__desc">Addresses stiff gradient conflicts and trivial low-magnitude collapse in supervised physics-regularized vascular flow learning via a supervision-centered safe-cone guard and log-domain feedback cooling, improving tail-sensitive physical consistency and training stability across the Aneumo benchmark and 3D point-cloud backbones. Accepted to AAAI 2027 as an Oral Presentation (CCF-A).</p>
             <div class="project-card__highlights">
               <span class="project-card__chip">AAAI 2027 Oral Presentation</span>
@@ -301,11 +326,11 @@
             <div class="project-card__links">
               <a href="https://openreview.net/forum?id=tWdzmbTD1x" target="_blank" rel="noopener">Paper</a>
               <a href="https://github.com/AI4Rad-SSPH/CGTC" target="_blank" rel="noopener">Code</a>
-              <a href="./publications.html">Accepted · Publications</a>
+              <a href="./publications.html?q=CGTC">Accepted · Publications</a>
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">IEEE J. Biomed. Health Inform. · 2026</span>
               <span class="project-card__domain">Vascular Hemodynamics · Physics-Guided DL</span>
@@ -323,7 +348,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">Insights into Imaging · 2026</span>
               <span class="project-card__domain">Vascular MRI Reporting · Multi-Reader Study</span>
@@ -341,7 +366,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">Academic Radiology · 2026</span>
               <span class="project-card__domain">Cardiopulmonary CTA · Imaging Biomarker</span>
@@ -358,7 +383,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">J. Orthop. Surg. Res. · 2026</span>
               <span class="project-card__domain">Cervical Anatomy · 3D Surgical Simulation</span>
@@ -375,7 +400,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="vfm">
             <div class="project-card__meta">
               <span class="project-card__venue">BMC Medical Imaging · 2026</span>
               <span class="project-card__domain">Emergency Trauma Cohort · Risk Stratification</span>
@@ -436,7 +461,7 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="images/brand/team-logo.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" class="footer__brandlogo logo-dark">
+      <img src="images/brand/team-logo.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad Lab" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-dark">
       <p class="footer__brand-cap"><span class="footer__brand-intro">Medical Imaging AI Lab · Department of Radiology, Shanghai Sixth People's Hospital · SJTU School of Medicine</span><span class="footer__brand-vision">Clinical decision support · Quantitative imaging · Physiological &amp; pathological mechanisms</span></p>
     </div>
     <div class="footer__links">
@@ -452,14 +477,14 @@
     <div class="footer__affil">
       <span class="footer__affil-cap">Affiliated Institutions</span>
       <div class="footer__affil-logos">
-        <img src="images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" class="a-ssph">
+        <img src="images/brand/ssph-med-logo.svg" alt="Shanghai Sixth People's Hospital" width="380" height="92" loading="lazy" decoding="async" class="a-ssph">
         <span class="footer__affil-sep" aria-hidden="true"></span>
-        <img src="images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" class="a-sjtu">
+        <img src="images/brand/sjtu-logo-en.svg" alt="Shanghai Jiao Tong University" width="253" height="56" loading="lazy" decoding="async" class="a-sjtu">
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261223a"></script>
-  <script src="js/home.js?v=20261223a"></script>
+  <script src="js/main.js?v=20261226a"></script>
+  <script src="js/home.js?v=20261226a"></script>
 </body>
 </html>

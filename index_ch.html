@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI4Rad 实验室 — 上海交通大学医学院附属第六人民医院放射介入科医学影像人工智能研究团队。">
   <title>AI4Rad 实验室 · 医学影像人工智能</title>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="images/brand/vi/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="images/brand/vi/favicon-64.png">
   <link rel="apple-touch-icon" href="images/brand/vi/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261223a">
+  <script>(function(){try{var t=localStorage.getItem('ai4rad-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">跳至主要内容</a>
   <nav class="nav">
     <div class="nav__inner">
       <a href="./index_ch.html" class="nav__brand">
-        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" class="nav__brand-logo logo-dark">
+        <img src="images/brand/vi/logo-mark-light.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-light"><img src="images/brand/vi/logo-mark-dark.svg" alt="AI4Rad" width="36" height="36" decoding="async" class="nav__brand-logo logo-dark">
         <span class="nav__brand-text">AI4Rad 实验室</span>
       </a>
       <div class="nav__links">
@@ -29,12 +33,12 @@
     </div>
   </nav>
 
-  <main class="wrapper">
+  <main id="main-content" class="wrapper">
     <section class="hero hero--home reveal">
       <div class="hero--home__panel">
         <div class="hero--home__top">
           <div>
-            <span class="hero__eyebrow">上海交通大学医学院附属第六人民医院 · 放射介入科</span>
+            <span class="hero__eyebrow">上海交通大学医学院附属第六人民医院 · <span style="white-space:nowrap;">放射介入科</span></span>
             <h1 class="hero__title">AI4Rad 实验室</h1>
             <p class="hero__affil-line">医学影像人工智能实验室 · 上海交通大学影像医学研究所</p>
             <p class="hero__lead">我们研究医学影像中的疾病识别、诊断推理、定量分析与图像重建方法，围绕视觉基础模型、多模态学习与空间物理建模开展研究，通过多中心临床数据与放射科医生阅片评估检验方法表现，并探索影像表征背后的生理与病理机制。</p>
@@ -46,7 +50,7 @@
             </div>
           </div>
           <div class="hero__brand-badge">
-            <img class="hero__emblem logo-light" src="images/brand/team-logo.svg" alt="AI4Rad 实验室"><img class="hero__emblem logo-dark" src="images/brand/team-logo-dark.svg" alt="AI4Rad 实验室">
+            <img class="hero__emblem logo-light" src="images/brand/team-logo.svg" alt="AI4Rad 实验室" width="520" height="560" decoding="async"><img class="hero__emblem logo-dark" src="images/brand/team-logo-dark.svg" alt="AI4Rad 实验室" width="520" height="560" decoding="async">
           </div>
         </div>
 
@@ -83,7 +87,7 @@
       <p class="section-lead">我们的研究关注模型如何学习跨模态医学影像表征、如何融合报告与病史等临床信息进行推理、如何恢复精细解剖结构，以及如何建立影像结构与生理功能之间的定量联系。</p>
 
       <div class="pillar-grid">
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="vfm">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">视觉基础模型</h3>
             <span class="pillar-card__idx">01</span>
@@ -94,9 +98,13 @@
             <span class="pillar-card__tag">解剖分割与急诊分诊</span>
             <span class="pillar-card__tag">跨域泛化学习</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">点击卡片高亮对应研究</span>
+            <a href="./publications_ch.html?pillar=vfm" class="pillar-card__action">查看方向论文 →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="mllm">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">多模态大语言模型</h3>
             <span class="pillar-card__idx">02</span>
@@ -107,9 +115,13 @@
             <span class="pillar-card__tag">结构化报告生成</span>
             <span class="pillar-card__tag">多中心医生评测</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">点击卡片高亮对应研究</span>
+            <a href="./publications_ch.html?pillar=mllm" class="pillar-card__action">查看方向论文 →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="recon">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">影像生成与重建</h3>
             <span class="pillar-card__idx">03</span>
@@ -120,9 +132,13 @@
             <span class="pillar-card__tag">低剂量图像增强</span>
             <span class="pillar-card__tag">跨模态合成</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">点击卡片高亮对应研究</span>
+            <a href="./publications_ch.html?pillar=recon" class="pillar-card__action">查看方向论文 →</a>
+          </div>
         </article>
 
-        <article class="pillar-card">
+        <article class="pillar-card" data-pillar="sim">
           <div class="pillar-card__head">
             <h3 class="pillar-card__title">空间智能与物理仿真</h3>
             <span class="pillar-card__idx">04</span>
@@ -133,6 +149,10 @@
             <span class="pillar-card__tag">三维形态建模</span>
             <span class="pillar-card__tag">骨肌生物力学</span>
           </div>
+          <div class="pillar-card__foot">
+            <span class="pillar-card__hint">点击卡片高亮对应研究</span>
+            <a href="./publications_ch.html?pillar=sim" class="pillar-card__action">查看方向论文 →</a>
+          </div>
         </article>
       </div>
 
@@ -142,13 +162,13 @@
           <a href="./about_ch.html#clinical-domains" class="clinical-band__link">查看各方向说明 →</a>
         </div>
         <ul class="clinical-pills">
-          <li>泛血管影像与血流疾病</li>
-          <li>骨肌系统与骨定量</li>
-          <li>肿瘤影像与全身转移</li>
-          <li>急诊影像与腹部疾病诊断</li>
-          <li>慢病队列与长期随访</li>
-          <li>影像教育与报告反馈</li>
-          <li>影像新技术与临床转化</li>
+          <li><a href="./publications_ch.html?q=Vascular">泛血管影像与血流疾病</a></li>
+          <li><a href="./publications_ch.html?q=Musculoskeletal">骨肌系统与骨定量</a></li>
+          <li><a href="./publications_ch.html?q=Metastasis">肿瘤影像与全身转移</a></li>
+          <li><a href="./publications_ch.html?q=Emergency">急诊影像与腹部疾病诊断</a></li>
+          <li><a href="./about_ch.html#clinical-domains">慢病队列与长期随访</a></li>
+          <li><a href="./publications_ch.html?q=Reports">影像教育与报告反馈</a></li>
+          <li><a href="./about_ch.html#clinical-domains">影像新技术与临床转化</a></li>
         </ul>
       </div>
     </section>
@@ -159,6 +179,11 @@
         <a href="./publications_ch.html" class="section-more">查看全部论文 →</a>
       </div>
 
+      <div class="pillar-filter-banner" id="pillar-filter-banner" role="status" aria-live="polite">
+        <span id="pillar-filter-text"></span>
+        <button type="button" class="pillar-filter-banner__reset" id="pillar-filter-reset">显示全部</button>
+      </div>
+
       <div class="subsec-block">
         <div class="subsec-head">
           <h3 class="subsec-title">基础模型、多模态推理与开源基准 <span class="subsec-badge">大规模表征与决策</span></h3>
@@ -166,7 +191,7 @@
         <p class="subsec-desc">面向跨模态医学影像表征学习、临床指南约束推理与微结构重建基准，结合多中心独立队列与放射科医生对照阅片研究开展系统验证。</p>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-pillars="vfm mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">Nature Biomedical Engineering · 2026</span>
               <span class="project-card__domain">全身骨骼基础模型</span>
@@ -185,7 +210,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="vfm">
             <div class="project-card__meta">
               <span class="project-card__venue">Nature Communications · 2026</span>
               <span class="project-card__domain">急诊平扫 CT 分诊</span>
@@ -204,7 +229,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">npj Digital Medicine · 2026</span>
               <span class="project-card__domain">多模态临床智能体</span>
@@ -221,7 +246,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">npj Digital Medicine · 2026</span>
               <span class="project-card__domain">多中心报告评测基准</span>
@@ -239,7 +264,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="recon">
             <div class="project-card__meta">
               <span class="project-card__venue">Scientific Data · 2026</span>
               <span class="project-card__domain">开源配对数据集</span>
@@ -258,7 +283,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">J. Med. Internet Res. · 2026</span>
               <span class="project-card__domain">急诊决策协作系统</span>
@@ -286,12 +311,12 @@
         <p class="subsec-desc">结合三维血管点云与流体物理约束、解剖仿真及临床专病队列，围绕泛血管、心肺与骨肌临床问题开展高可解释性的定量影像研究。</p>
 
         <div class="project-grid">
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
-              <span class="project-card__venue">AAAI 2027 · Oral · CCF-A</span>
+              <span class="project-card__venue project-card__venue--oral">AAAI 2027 · Oral · CCF-A</span>
               <span class="project-card__domain">物理约束学习 · 血管血流动力学</span>
             </div>
-            <h4 class="project-card__title"><a href="./publications_ch.html">CGTC：层级约束与反馈冷却的多目标协同训练稳定控制方法</a></h4>
+            <h4 class="project-card__title"><a href="./publications_ch.html?q=CGTC">CGTC：层级约束与反馈冷却的多目标协同训练稳定控制方法</a></h4>
             <p class="project-card__desc">针对血管血流预测等监督—物理联合学习中刚性偏微分残差易引发梯度冲突与低幅值退化解的难题，提出安全锥局部守卫与对数域反馈冷却相结合的动态训练控制器，在公开血管血流基准 Aneumo 与多点云架构上显著提升血流场预测的尾部物理一致性与训练稳定性。该论文被 AAAI 2027 录用为 Oral Presentation（口头报告，CCF-A 类）。</p>
             <div class="project-card__highlights">
               <span class="project-card__chip">AAAI 2027 Oral 口头报告</span>
@@ -301,11 +326,11 @@
             <div class="project-card__links">
               <a href="https://openreview.net/forum?id=tWdzmbTD1x" target="_blank" rel="noopener">论文</a>
               <a href="https://github.com/AI4Rad-SSPH/CGTC" target="_blank" rel="noopener">代码</a>
-              <a href="./publications_ch.html">已接收 · 论文成果</a>
+              <a href="./publications_ch.html?q=CGTC">已接收 · 论文成果</a>
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">IEEE J. Biomed. Health Inform. · 2026</span>
               <span class="project-card__domain">血管血流动力学 · 物理引导深度学习</span>
@@ -323,7 +348,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="mllm">
             <div class="project-card__meta">
               <span class="project-card__venue">Insights into Imaging · 2026</span>
               <span class="project-card__domain">血管影像报告 · 多读者对照评估</span>
@@ -341,7 +366,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">Academic Radiology · 2026</span>
               <span class="project-card__domain">心肺血管定量 · 影像学标志物</span>
@@ -358,7 +383,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="sim">
             <div class="project-card__meta">
               <span class="project-card__venue">J. Orthop. Surg. Res. · 2026</span>
               <span class="project-card__domain">骨肌解剖变异 · 三维手术仿真</span>
@@ -375,7 +400,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card--foundational">
+          <article class="project-card project-card--foundational" data-pillars="vfm">
             <div class="project-card__meta">
               <span class="project-card__venue">BMC Medical Imaging · 2026</span>
               <span class="project-card__domain">急诊创伤队列 · 风险分层</span>
@@ -436,7 +461,7 @@
 
   <footer class="footer">
     <div class="footer__brand">
-      <img src="images/brand/team-logo.svg" alt="AI4Rad 实验室" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad 实验室" class="footer__brandlogo logo-dark">
+      <img src="images/brand/team-logo.svg" alt="AI4Rad 实验室" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-light"><img src="images/brand/team-logo-dark.svg" alt="AI4Rad 实验室" width="520" height="560" loading="lazy" decoding="async" class="footer__brandlogo logo-dark">
       <p class="footer__brand-cap"><span class="footer__brand-intro">上海市第六人民医院放射介入科 · 医学影像人工智能实验室 · 上海交通大学医学院</span><span class="footer__brand-vision">辅助临床诊疗 · 定量影像分析 · 探索影像背后的生理与病理机制</span></p>
     </div>
     <div class="footer__links">
@@ -452,14 +477,14 @@
     <div class="footer__affil">
       <span class="footer__affil-cap">依托单位</span>
       <div class="footer__affil-logos">
-        <img src="images/brand/ssph-med-logo.svg" alt="上海市第六人民医院" class="a-ssph">
+        <img src="images/brand/ssph-med-logo.svg" alt="上海市第六人民医院" width="380" height="92" loading="lazy" decoding="async" class="a-ssph">
         <span class="footer__affil-sep" aria-hidden="true"></span>
-        <img src="images/brand/sjtu-logo-zh.svg" alt="上海交通大学" class="a-sjtu">
+        <img src="images/brand/sjtu-logo-zh.svg" alt="上海交通大学" width="213" height="56" loading="lazy" decoding="async" class="a-sjtu">
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261223a"></script>
-  <script src="js/home.js?v=20261223a"></script>
+  <script src="js/main.js?v=20261226a"></script>
+  <script src="js/home.js?v=20261226a"></script>
 </body>
 </html>
