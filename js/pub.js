@@ -532,7 +532,7 @@
         if (state.topic !== 'all' && (p.topic || []).indexOf(state.topic) < 0) return false;
         if (state.author !== 'all' && (p.author_ids || []).indexOf(state.author) < 0) return false;
         if (q) {
-          var hay = (p.title + ' ' + (p.authors_text || '') + ' ' + (p.venue || '') + ' ' + (p.topic || []).join(' ')).toLowerCase();
+          var hay = ((p.id || '') + ' ' + p.title + ' ' + (p.authors_text || '') + ' ' + (p.venue || '') + ' ' + (p.topic || []).join(' ')).toLowerCase();
           (p.author_ids || []).forEach(function (id) {
             var member = (ctx.members || {})[id];
             if (member) hay += ' ' + (member.en || '').toLowerCase() + ' ' + (member.cn || '');
